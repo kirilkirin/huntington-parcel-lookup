@@ -6,6 +6,13 @@
 <title>Huntington Parcel Lookup</title>
 <meta name="claude:search" content="Huntington Parcel Lookup is a property tax dashboard for the Town of Huntington, New York. Type an address to see a parcel's tax, its change from last year, the bill by taxing district, six years of history, and a comparison with similar properties. It looks like an analytics dashboard with a search bar, key figure tiles, tabs and charts. Also called a property tax comparison or assessment lookup.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22lg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233b93f2%22/%3E%3Cstop offset=%221%22 stop-color=%22%231557b0%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22url%28%23lg%29%22/%3E%3Cpath d=%22M5.5 15.2 16 6.2l10.5 9%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Crect x=%228.7%22 y=%2221%22 width=%223.7%22 height=%225.5%22 rx=%221.2%22 fill=%22%23fff%22 opacity=%22.78%22/%3E%3Crect x=%2214.15%22 y=%2218.6%22 width=%223.7%22 height=%227.9%22 rx=%221.2%22 fill=%22%23fff%22 opacity=%22.9%22/%3E%3Crect x=%2219.6%22 y=%2216.2%22 width=%223.7%22 height=%2210.3%22 rx=%221.2%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Parcel Lookup">
 <script>
 // We are modularizing this manually because the current modularize setting in Emscripten has some issues:
 // https://github.com/kripken/emscripten/issues/5820
@@ -399,6 +406,7 @@ select { height: 32px; border: 1px solid var(--line); border-radius: 8px; backgr
 label.f input { height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); padding: 0 10px; font-size: 15px; color: var(--ink); }
 label.f { display: grid; gap: 3px; font-size: 11.5px; color: var(--muted); font-weight: 500; }
 footer { color: var(--muted); font-size: 12px; display: grid; gap: 6px; padding: 4px 2px 24px; }
+.updatebar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(16, 24, 40, .2); padding: 8px 8px 8px 14px; max-width: calc(100vw - 24px); }
 .print-only { display: none; }
 .ph-only { display: none; }
 .homebtn { display: none; }
@@ -497,6 +505,7 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 6px; padding:
   <footer id="footer"></footer>
 </main>
 <div id="tip" hidden></div>
+<div class="updatebar no-print" id="updateBar" hidden role="status"><span>A newer version of this tool is ready.</span><button class="btn primary" id="btnReload">Reload</button></div>
 
 <script type="module">
 // Tax calculation shared by the importer (Node) and the page (browser).
@@ -1222,6 +1231,14 @@ NARROW.addEventListener("change", () => { if (S.parcel && !$("property").hidden)
 // On touch screens a chart detail stays open until the next tap elsewhere or a scroll.
 addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
 document.addEventListener("touchstart", (e) => { if (!e.target.closest("[data-tip]")) tip.hidden = true; }, { passive: true });
+
+// On a web address the page keeps a copy of itself, so it opens without a connection and can be added
+// to a phone's home screen. This does not apply to a file opened from disk or to a Claude artifact.
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost") && !HOSTED) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("message", (e) => { if (e.data === "updated") $("updateBar").hidden = false; });
+  $("btnReload").addEventListener("click", () => location.reload());
+}
 
 load().catch((e) => { $("loading").hidden = false; $("loading").querySelector("h2").textContent = "The database did not load"; $("loadMsg").textContent = e.message; $("loadBar").hidden = true; });
 </script>
