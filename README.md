@@ -1,3 +1,5 @@
+<img src="logo.svg" width="72" alt="Huntington Parcel Lookup logo">
+
 # Huntington Parcel Lookup
 
 A property tax dashboard for every parcel in the Town of Huntington, New York.
