@@ -288,6 +288,11 @@ button, input, select { font: inherit; color: inherit; }
 .center { text-align: center; padding: 56px 20px; }
 .center h2 { font-size: 20px; margin-bottom: 6px; }
 progress { width: min(340px, 80%); margin-top: 14px; }
+.about h2 { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+.about dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; }
+.about dt { font-weight: 600; }
+.about dd { margin: 0; color: var(--muted); }
+@media (max-width: 600px) { .about dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .about dd { margin-bottom: 8px; } }
 .recent { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
 .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 500; cursor: pointer; }
 .chip:hover { background: var(--surface-2); }
@@ -472,6 +477,15 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 6px; padding:
     <h2>Find a property</h2>
     <p class="muted">Type a house number and street in the search bar. You get the tax, its change from last year, the bill by district, and how it compares with similar properties.</p>
     <div class="recent" id="recent"></div>
+  </section>
+  <section class="card about" id="about" hidden aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About this tool</h2>
+    <dl>
+      <dt>What it does</dt><dd>It shows the property tax of any parcel in the Town of Huntington, New York: how much it changed, why, and how it compares with similar properties nearby.</dd>
+      <dt>Where the numbers come from</dt><dd id="aboutSource">The Town's Final Assessment Roll and its published tax rates.</dd>
+      <dt>What to keep in mind</dt><dd>Earlier years are calculated and can differ from the bill. Unpaid water or sewer charges and later assessment corrections are not included. This is not an official source; the official bill is on the <a href="https://geo.huntingtonny.gov/helix/taxreceiver/search.html" target="_blank" rel="noopener">Town tax record search ↗</a>.</dd>
+      <dt>Privacy</dt><dd>It holds no owner names. What you search or type stays on your device.</dd>
+    </dl>
   </section>
   <div class="stack" id="property" hidden></div>
   <footer id="footer"></footer>
@@ -704,6 +718,7 @@ async function load() {
     <p><b>${esc(CUR)}</b> is calculated from the Town of Huntington Final Assessment Roll ${esc(ROLL.rollYear)} and the Town's published rates: taxable value × district rate ÷ 100.${check ? ` Checked against ${check.bills} real Town bills: ${check.exact} matched to the cent, ${check.within1} within $1.` : ""}</p>
     <p><b>Earlier years</b> are calculated from the New York State assessment roll with the district codes of the ${esc(ROLL.rollYear)} Town roll, and are marked “calculated”. They can differ from the bill when exemptions, districts or the assessment changed.</p>
     <p>Not included: unpaid water or sewer charges added to a bill, and assessment corrections made after the final roll. Market value is assessed value ÷ the level of assessment (${esc(ROLL.levelOfAssessment)}%). Owner names are not stored.</p>`;
+  $("aboutSource").textContent = `The Town's Final Assessment Roll ${ROLL.rollYear} and its published tax rates. Years before ${CUR} use the New York State assessment roll.${check ? ` The ${CUR} figures were checked against ${check.bills} real Town bills: ${check.exact} matched to the cent.` : ""}`;
   $("loading").hidden = true; $("q").disabled = false;
   const want = HOSTED ? null : new URLSearchParams(location.hash.slice(1)).get("p");
   if (want) openParcel(want); else { showEmpty(); $("q").focus(); }
@@ -751,7 +766,7 @@ $("suggest").addEventListener("mousedown", (e) => { const o = e.target.closest("
 document.addEventListener("click", (e) => { if (!e.target.closest(".searchbox")) $("suggest").hidden = true; });
 
 function showEmpty() {
-  $("empty").hidden = false; $("property").hidden = true; $("btnPrint").hidden = true;
+  $("empty").hidden = false; $("about").hidden = false; $("footer").hidden = true; /* the About note covers it here */ $("property").hidden = true; $("btnPrint").hidden = true;
   const rec = store.get("hpl.recent", []);
   $("recent").innerHTML = rec.length ? '<span class="muted small" style="align-self:center">Recent:</span>' + rec.map((r) => `<button class="chip" data-map="${esc(r.m)}">${esc(r.a)}</button>`).join("") : "";
   $("recent").querySelectorAll("[data-map]").forEach((b) => b.addEventListener("click", () => openParcel(b.dataset.map)));
@@ -786,7 +801,7 @@ function openParcel(taxMap) {
   const rec = [{ m: taxMap, a: parcel.addr || taxMap }, ...store.get("hpl.recent", []).filter((r) => r.m !== taxMap)].slice(0, 8);
   store.set("hpl.recent", rec);
   if (!HOSTED) try { history.replaceState(null, "", "#p=" + encodeURIComponent(taxMap)); } catch {}
-  $("empty").hidden = true; $("property").hidden = false; $("btnPrint").hidden = HOSTED;
+  $("empty").hidden = true; $("about").hidden = true; $("footer").hidden = false; $("property").hidden = false; $("btnPrint").hidden = HOSTED;
   render();
   scrollTo({ top: 0 });
 }
