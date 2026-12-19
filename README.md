@@ -6,6 +6,8 @@ A property tax dashboard for every parcel in the Town of Huntington, New York.
 
 Open it here: https://kirilkirin.github.io/huntington-parcel-lookup/
 
+Watch a one-minute tour: https://kirilkirin.github.io/huntington-parcel-lookup/promo.mp4
+
 Type an address to see:
 
 - the tax for 2026-2027 and its change from the year before

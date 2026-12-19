@@ -20,15 +20,22 @@ const version = (r) => r?.headers.get("etag") || r?.headers.get("last-modified")
 self.addEventListener("fetch", (event) => {
   const req = event.request, url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== location.origin) return;
+  // Only the page and its few fixed files are kept. Anything else beside the page, such as the
+  // promotional video, goes straight to the network: a video is asked for in parts, which cannot be kept.
+  const root = new URL("./", self.registration.scope);
+  const isPage = url.pathname === root.pathname || url.pathname === root.pathname + "index.html";
+  const isShell = SHELL.some((f) => new URL(f, root).pathname === url.pathname);
+  if (!isPage && !isShell) return;
+  if (req.headers.has("range")) return;
   // The page is always stored under the folder address, whatever follows a "?".
-  const key = req.mode === "navigate" ? new Request(new URL("./", self.registration.scope)) : req;
+  const key = isPage ? new Request(root) : req;
   event.respondWith(caches.open(CACHE).then(async (cache) => {
     const copy = await cache.match(key, { ignoreSearch: true });
     const fresh = fetch(key, { cache: "no-cache" }).then(async (res) => {
       if (!res.ok) return res;
       const changed = copy && version(copy) && version(res) && version(copy) !== version(res);
       await cache.put(key, res.clone());
-      if (changed && req.mode === "navigate") for (const c of await self.clients.matchAll()) c.postMessage("updated");
+      if (changed && isPage) for (const c of await self.clients.matchAll()) c.postMessage("updated");
       return res;
     }).catch(() => null);
     if (copy) { event.waitUntil(fresh); return copy; }
