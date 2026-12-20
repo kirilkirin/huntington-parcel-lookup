@@ -6,9 +6,9 @@ LI Tax Lens (Long Island Tax Lens) was called Huntington Parcel Lookup until Dec
 
 A property tax dashboard for every parcel in the Town of Huntington, New York.
 
-Open it here: https://kirilkirin.github.io/huntington-parcel-lookup/
+Open it here: https://litaxlens.com/
 
-Watch a one-minute tour: https://kirilkirin.github.io/huntington-parcel-lookup/promo.mp4
+Watch a one-minute tour: https://litaxlens.com/promo.mp4
 
 Type an address to see:
 
