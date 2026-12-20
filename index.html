@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Huntington Parcel Lookup</title>
-<meta name="claude:search" content="Huntington Parcel Lookup is a property tax dashboard for the Town of Huntington, New York. Type an address to see a parcel's tax, its change from last year, the bill by taxing district, six years of history, and a comparison with similar properties. It looks like an analytics dashboard with a search bar, key figure tiles, tabs and charts. Also called a property tax comparison or assessment lookup.">
+<title>LI Tax Lens: Town of Huntington property taxes</title>
+<meta name="claude:search" content="LI Tax Lens (Long Island Tax Lens, formerly Huntington Parcel Lookup) is a property tax dashboard for the Town of Huntington, New York. Type an address to see a parcel's tax, its change from last year, the bill by taxing district, six years of history, and a comparison with similar properties. It looks like an analytics dashboard with a search bar, key figure tiles, tabs and charts. Also called a property tax comparison or assessment lookup.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cdefs%3E%3ClinearGradient id=%22lg%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233b93f2%22/%3E%3Cstop offset=%221%22 stop-color=%22%231557b0%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22url%28%23lg%29%22/%3E%3Cpath d=%22M5.5 15.2 16 6.2l10.5 9%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Crect x=%228.7%22 y=%2221%22 width=%223.7%22 height=%225.5%22 rx=%221.2%22 fill=%22%23fff%22 opacity=%22.78%22/%3E%3Crect x=%2214.15%22 y=%2218.6%22 width=%223.7%22 height=%227.9%22 rx=%221.2%22 fill=%22%23fff%22 opacity=%22.9%22/%3E%3Crect x=%2219.6%22 y=%2216.2%22 width=%223.7%22 height=%2210.3%22 rx=%221.2%22 fill=%22%23fff%22/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Parcel Lookup">
+<meta name="apple-mobile-web-app-title" content="LI Tax Lens">
 <script>
 // We are modularizing this manually because the current modularize setting in Emscripten has some issues:
 // https://github.com/kripken/emscripten/issues/5820
@@ -489,8 +489,8 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 6px; padding:
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 32 32"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b93f2"/><stop offset="1" stop-color="#1557b0"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M5.5 15.2 16 6.2l10.5 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.7" y="21" width="3.7" height="5.5" rx="1.2" fill="#fff" opacity=".78"/><rect x="14.15" y="18.6" width="3.7" height="7.9" rx="1.2" fill="#fff" opacity=".9"/><rect x="19.6" y="16.2" width="3.7" height="10.3" rx="1.2" fill="#fff"/></symbol></svg>
 <header class="topbar">
   <div class="topbar-in">
-    <button class="homebtn" id="btnHome" title="Start screen" aria-label="Huntington Parcel Lookup, start screen"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></button>
-    <div class="brand" title="Start screen"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="name">Huntington <span>Parcel Lookup</span></span></div>
+    <button class="homebtn" id="btnHome" title="Start screen" aria-label="LI Tax Lens, start screen"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></button>
+    <div class="brand" title="Start screen"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="name">LI <span>Tax Lens</span></span></div>
     <div class="searchbox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="Search address or tax map number" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-label="Search an address or tax map number" disabled>
@@ -507,7 +507,7 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 6px; padding:
   <section class="card center" id="loading"><h2>Loading the property database…</h2><p class="muted" id="loadMsg">This takes a few seconds.</p><progress id="loadBar" max="1" value="0"></progress></section>
   <section class="card center" id="empty" hidden>
     <h2><label for="q">Find a property</label></h2>
-    <p class="muted lead">See the tax, its change from last year, the bill by district, and how it compares with similar properties.</p>
+    <p class="muted lead">For any property in the Town of Huntington, New York: the tax, its change from last year, the bill by district, and how it compares with similar properties.</p>
     <div class="herosearch" id="heroSearch"></div>
     <p class="muted herohint">Type a house number and the start of the street name, then pick the property from the list.</p>
     <div class="recent" id="recent"></div>
@@ -515,7 +515,7 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 6px; padding:
   <section class="card about" id="about" hidden aria-labelledby="aboutTitle">
     <h2 id="aboutTitle">About this tool</h2>
     <dl>
-      <dt>What it does</dt><dd>It shows the property tax of any parcel in the Town of Huntington, New York: how much it changed, why, and how it compares with similar properties nearby.</dd>
+      <dt>What it does</dt><dd>LI Tax Lens (Long Island Tax Lens) shows the property tax of any parcel in the Town of Huntington, New York: how much it changed, why, and how it compares with similar properties nearby.</dd>
       <dt>Where the numbers come from</dt><dd id="aboutSource">The Town's Final Assessment Roll and its published tax rates.</dd>
       <dt>What to keep in mind</dt><dd>Earlier years are calculated and can differ from the bill. Unpaid water or sewer charges and later assessment corrections are not included. This is not an official source; the official bill is on the <a href="https://geo.huntingtonny.gov/helix/taxreceiver/search.html" target="_blank" rel="noopener">Town tax record search ↗</a>.</dd>
       <dt>Privacy</dt><dd>It holds no owner names. What you search or type stays on your device.</dd>

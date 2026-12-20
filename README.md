@@ -1,6 +1,8 @@
-<img src="logo.svg" width="72" alt="Huntington Parcel Lookup logo">
+<img src="logo.svg" width="72" alt="LI Tax Lens logo">
 
-# Huntington Parcel Lookup
+# LI Tax Lens
+
+LI Tax Lens (Long Island Tax Lens) was called Huntington Parcel Lookup until December 2026.
 
 A property tax dashboard for every parcel in the Town of Huntington, New York.
 

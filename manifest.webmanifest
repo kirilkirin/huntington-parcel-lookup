@@ -1,7 +1,7 @@
 {
-  "name": "Huntington Parcel Lookup",
-  "short_name": "Parcel Lookup",
-  "description": "Property taxes for every parcel in the Town of Huntington, New York: this year's change, the bill line by line, and a comparison with similar properties.",
+  "name": "LI Tax Lens",
+  "short_name": "LI Tax Lens",
+  "description": "Long Island Tax Lens. Property taxes for every parcel in the Town of Huntington, New York: this year's change, the bill line by line, and a comparison with similar properties.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
