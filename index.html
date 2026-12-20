@@ -414,6 +414,7 @@ tfoot td { font-weight: 700; border-top: 2px solid var(--ink); border-bottom: 0;
 select { height: 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0 8px; }
 label.f input { height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); padding: 0 10px; font-size: 15px; color: var(--ink); }
 label.f { display: grid; gap: 3px; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+label.f select { height: 36px; font-size: 14px; font-weight: 400; color: var(--ink); }
 footer { color: var(--muted); font-size: 12px; display: grid; gap: 6px; padding: 4px 2px 24px; }
 .updatebar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(16, 24, 40, .2); padding: 8px 8px 8px 14px; max-width: calc(100vw - 24px); }
 .print-only { display: none; }
@@ -854,7 +855,7 @@ function openParcel(taxMap) {
 
 function computePeers() {
   const p = S.parcel, o = S.peerOpt, me = S.rows.find((r) => r.tax_year === CUR);
-  if (o.scope === "hamlet" && !p.hamlet) o.scope = "school";
+  if ((o.scope === "hamlet" && !p.hamlet) || (o.scope === "street" && !p.street)) o.scope = "school"; // this parcel has no such area
   const where = ["p.cls IS :cls", "p.roll_section = '1'"], params = { ":cls": p.cls };
   if (o.scope === "school") { where.push("p.school_no = :v"); params[":v"] = p.school_no; }
   else if (o.scope === "hamlet") { where.push("p.school_no = :sn AND p.hamlet = :v"); params[":sn"] = p.school_no; params[":v"] = p.hamlet; }
@@ -874,7 +875,7 @@ function computePeers() {
   const medByYear = Object.fromEntries(YEARS.map((y) => [y.tax_year, median(list.map((r) => r.tax[y.tax_year]).filter((x) => x > 0))]));
   S.peers = { list, taxes, avs, chgs, medByYear, me: { tax: me?.tax, total: me?.total, chg: pct(me?.tax, S.rows.find((r) => r.tax_year === PREV)?.tax) } };
 }
-const savePeer = () => store.set("hpl.peer", { scope: ["school", "hamlet"].includes(S.peerOpt.scope) ? S.peerOpt.scope : "school", lot: S.peerOpt.lot, av: S.peerOpt.av });
+const savePeer = () => store.set("hpl.peer", { scope: S.peerOpt.scope, lot: S.peerOpt.lot, av: S.peerOpt.av });
 const scopeLabel = () => ({ school: `${S.parcel.school} school district`, hamlet: `${S.parcel.hamlet || "the same hamlet"}`, taxcode: `tax code ${S.parcel.tax_code}`, street: `${S.parcel.street}` }[S.peerOpt.scope]);
 
 function render() {
@@ -1037,7 +1038,7 @@ function renderOverview() {
   const sentence = headline.length ? headline[0] + (headline[1] ? `, ${headline[1]}` : "") + (headline[2] ? `, and ${headline[2]}` : "") + "." : "No tax history is available for this property.";
   $("tab-overview").innerHTML = `
     <div class="card summary"><div class="row no-print" style="justify-content:space-between;margin-bottom:10px"><span class="muted small" style="font-weight:600">Compare with similar properties in</span>
-      <div class="seg" role="group" aria-label="Area to compare with">${[["school", `${p.school} school district`], ...(p.hamlet ? [["hamlet", `${p.hamlet} (hamlet)`]] : [])].map(([k, l]) => `<button class="chip" data-area="${k}" aria-pressed="${S.peerOpt.scope === k}">${esc(l)}</button>`).join("")}${["taxcode", "street"].includes(S.peerOpt.scope) ? `<button class="chip" aria-pressed="true" disabled>${esc(scopeLabel())}</button>` : ""}</div></div>
+      <div class="seg" role="group" aria-label="Area to compare with">${[["school", `${p.school} school district`], ...(p.hamlet ? [["hamlet", `${p.hamlet} (hamlet)`]] : []), ["taxcode", `Tax code ${p.tax_code}`], ...(p.street ? [["street", `${p.street} (street)`]] : [])].map(([k, l]) => `<button class="chip" data-area="${k}" aria-pressed="${S.peerOpt.scope === k}">${esc(l)}</button>`).join("")}</div></div>
       <h2>${esc(sentence)}</h2><p class="muted small" style="margin-top:6px">Similar properties: property class ${esc(p.cls)}, ${esc(scopeLabel())}${S.peerOpt.lot ? `, lot size within ${S.peerOpt.lot}%` : ""}${S.peerOpt.av ? `, assessed value within ${S.peerOpt.av}%` : ""}; taxable parcels only. ${enough ? "" : "Too few to compare: widen the group under Compare properties."}</p></div>
     <div class="insights">${cards.join("")}</div>`;
   $("tab-overview").querySelectorAll("[data-area]").forEach((b) => b.addEventListener("click", () => { if (S.peerOpt.scope === b.dataset.area) return; S.peerOpt.scope = b.dataset.area; savePeer(); computePeers(); render(); }));
@@ -1208,7 +1209,7 @@ function renderCompare() {
   const opt = (v, l, cur) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${esc(l)}</option>`;
   $("tab-compare").innerHTML = `
     <div class="card no-print"><div class="row" style="gap:14px">
-      <label class="f">Area<select id="oScope">${opt("school", `${p.school} school district`, o.scope)}${p.hamlet ? opt("hamlet", `${p.hamlet} (hamlet)`, o.scope) : ""}${opt("taxcode", `Tax code ${p.tax_code}`, o.scope)}${opt("street", `${p.street} (street)`, o.scope)}</select></label>
+      <label class="f">Area<select id="oScope">${opt("school", `${p.school} school district`, o.scope)}${p.hamlet ? opt("hamlet", `${p.hamlet} (hamlet)`, o.scope) : ""}${opt("taxcode", `Tax code ${p.tax_code}`, o.scope)}${p.street ? opt("street", `${p.street} (street)`, o.scope) : ""}</select></label>
       <label class="f">Lot size<select id="oLot">${[[10, "Within 10%"], [25, "Within 25%"], [50, "Within 50%"], [0, "Any"]].map(([v, l]) => opt(v, l, o.lot)).join("")}</select></label>
       <label class="f">Assessed value<select id="oAv">${[[0, "Any"], [10, "Within 10%"], [25, "Within 25%"], [50, "Within 50%"]].map(([v, l]) => opt(v, l, o.av)).join("")}</select></label>
       <span class="muted small" style="align-self:end;padding-bottom:7px">Always: property class ${esc(p.cls)} (${esc(CLASSES[String(p.cls).replace(/\D+$/, "")] || "same class")}), taxable parcels. <b>${P.list.length.toLocaleString()}</b> similar properties.</span>
