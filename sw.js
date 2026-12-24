@@ -1,11 +1,11 @@
 // Service worker for the hosted page. It keeps a copy of the page so that it opens without a connection.
-// The page file holds the data too, so one cached file is the whole tool.
+// The page file holds the data too. The map file sits beside it and is kept as well, so the maps open offline.
 //
 // Each request is answered from the copy at once, and checked against the server in the background.
 // When the server has a newer page, the copy is replaced and the open page is told, so it can offer a reload.
 
 const CACHE = "parcel-lookup-v1";
-const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+const SHELL = ["./", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "data/lots.bin"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
