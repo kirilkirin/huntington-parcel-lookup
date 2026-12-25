@@ -337,6 +337,13 @@ progress { width: min(340px, 80%); margin-top: 14px; }
 .help h3 { font-size: 15px; font-weight: 700; margin: 18px 0 5px; }
 .help p { color: var(--muted); line-height: 1.5; margin: 0 0 4px; } .help p b { color: var(--ink); }
 body.helpopen { overflow: hidden; }
+/* The text for an AI assistant: the same kind of panel as Help. */
+.aibtn { display: inline-flex; align-items: center; gap: 8px; } .aibtn svg, .ai h2 svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.ai { width: min(520px, 100%); } .ai h2 { display: flex; align-items: center; gap: 8px; }
+.ai .viewsw { display: flex; } .ai .viewsw button { flex: 1; }
+.ai label.check { padding: 0; margin-top: 14px; align-self: auto; }
+.ai textarea { display: block; width: 100%; height: 340px; resize: vertical; font: 12.5px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.ai .btn.primary { width: 100%; height: 40px; margin-top: 14px; }
 .recent { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
 .clearbtn { border: 0; background: none; color: var(--muted); font-size: 12.5px; font-weight: 500; cursor: pointer; padding: 4px 6px; text-decoration: underline; text-underline-offset: 2px; }
 .clearbtn:hover { color: var(--ink); }
@@ -542,6 +549,7 @@ table.sales tr.picked td { background: var(--accent-soft); }
   .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
   .stick { padding: 4px 0; margin: 0; } .stick.stuck .who { display: none; }
   .cmp.years { grid-template-columns: 78px minmax(0, 1fr) auto auto; gap: 7px 8px; } .cmp.years .chg { min-width: 0; }
+  .ai textarea { height: 300px; font-size: 13px; } .ai .btn.primary { height: 46px; }
   .filters .row { gap: 10px; } .filters label.f { flex: 1 1 100%; } .filters label.f.area { flex: 1 1 0; min-width: 0; } .filters select { width: 100%; height: 42px; }
   .filters .fbtn { display: inline-flex; align-items: center; } .filters .extra { display: none; } .filters.open .extra { display: grid; }
   .filters label.check.extra { display: none; padding-bottom: 0; } .filters.open label.check.extra { display: inline-flex; }
@@ -640,6 +648,8 @@ table.sales tr.picked td { background: var(--accent-soft); }
   <h3>Preparing a grievance</h3>
   <p>On the Sales tab, tick comparable sales and export or print the list. Insights shows what a reduction would be worth at your own estimate of value, and when the next grievance period is expected. This is a signal, not proof, and not an appraisal.</p>
   <p>Confirm the dates, forms and rules with the Town: <a id="helpGrievance" target="_blank" rel="noopener">Town grievance information ↗</a>. Only the Board of Assessment Review or a court can change an assessment.</p>
+  <h3>Explaining it with an AI assistant</h3>
+  <p>On Insights, “Explain this with an AI assistant” gives you a text with the figures for the property. Paste it into the AI tool you use to get a plain answer or a one-page picture. The tool itself sends nothing, and your address is left out unless you tick the box.</p>
   <h3>Where the data comes from</h3>
   <p id="helpSource">The Town of Huntington Final Assessment Roll and its published tax rates.</p>
   <p>Sales come from New York State sales data and, for the newest months, from Suffolk County deed records. Lot lines and street names on the maps are Suffolk County open data.</p>
@@ -650,6 +660,17 @@ table.sales tr.picked td { background: var(--accent-soft); }
   <h3>Not an official source</h3>
   <p id="helpIndependent"></p>
   <p><a class="videolink" id="helpVideo" href="https://litaxlens.com/promo.mp4" target="_blank" rel="noopener" hidden><span class="play" aria-hidden="true"></span>Watch a short video tour ↗</a></p>
+</aside>
+<aside class="help ai no-print" id="ai" role="dialog" aria-modal="true" aria-labelledby="aiTitle" tabindex="-1" hidden>
+  <header><h2 id="aiTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/><path d="M19 15l.800 2.200L22 18l-2.200.800L19 21l-.800-2.200L16 18l2.200-.800z"/></svg>Explain with an AI assistant</h2><button class="btn helpbtn" id="btnAiClose" aria-label="Close">✕</button></header>
+  <p style="margin-top:6px">Copy the text below and paste it into the AI tool you use, such as Claude, ChatGPT or Gemini. It holds the figures for this property and asks for an answer in plain English.</p>
+  <h3>What do you want?</h3>
+  <div class="viewsw" role="group" aria-label="Kind of answer"><button data-ai="plain" aria-pressed="true">Plain-English summary</button><button data-ai="info" aria-pressed="false">One-page infographic</button></div>
+  <label class="check"><input type="checkbox" id="aiAddr"> <span id="aiAddrLabel">Include my address</span></label>
+  <h3><label for="aiText">The text</label></h3>
+  <textarea id="aiText" readonly spellcheck="false"></textarea>
+  <button class="btn primary" id="btnAiCopy">Copy the text</button>
+  <p class="fine" style="margin-top:12px">LI Tax Lens does not send this anywhere; you choose where to paste it. Neighbors' addresses are left out. An AI tool can make mistakes: check its answer against the figures here. The figures are a signal, not proof. This is not tax, legal or appraisal advice.</p>
 </aside>
 <div id="tip" hidden></div>
 <div class="updatebar no-print" id="updateBar" hidden role="status"><span>A newer version of this tool is ready.</span><button class="btn primary" id="btnReload">Reload</button></div>
@@ -1163,6 +1184,7 @@ function netLines(lines) {
   return lines.filter((l) => l !== star).map((l) => (l.group === "School" ? { ...l, name: l.name + ", after STAR", tax: l.tax + star.tax } : l));
 }
 function renderOverview() {
+  S.why = null;
   const p = S.parcel, P = S.peers, me = P.me, cur = S.byYear[CUR], prev = S.byYear[PREV];
   const rowCur = S.rows.find((r) => r.tax_year === CUR), rowPrev = S.rows.find((r) => r.tax_year === PREV), first = S.rows[0];
   const enough = P.list.length >= 3, loa = ROLL.levelOfAssessment, cards = [], headline = [];
@@ -1187,6 +1209,7 @@ function renderOverview() {
     const moves = [...nowL.map((l) => ({ name: l.name, group: l.group, d: l.tax - (before.get(l.code)?.tax ?? 0) })), ...wasL.filter((l) => !seen.has(l.code)).map((l) => ({ name: l.name, group: l.group, d: -l.tax }))]
       .filter((m) => Math.abs(m.d) >= 0.5).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
     const d = cur.total - prev.total, top = moves[0], avNow = rowCur.total, avWas = rowPrev.total;
+    S.why = { d, top, avNow, avWas };
     const av = avNow === avWas ? "The assessed value did not change, so the whole change comes from tax rates." : `The assessed value went from ${avWas?.toLocaleString()} to ${avNow?.toLocaleString()} (${fmtPct(pct(avNow, avWas))}), which moves every line of the bill.`;
     cards.push(card("Why did it change?", badge("info", moves.length ? `${moves.length} lines moved` : "No change"),
       top ? `The largest part is <b>${esc(top.name)}</b>: ${top.d > 0 ? "up" : "down"} ${money(Math.abs(top.d))}${Math.abs(d) > 1 && Math.sign(top.d) === Math.sign(d) ? `, ${Math.min(100, Math.abs(top.d / d * 100)).toFixed(0)}% of the change` : ""}.` : "No line of the bill changed.",
@@ -1305,7 +1328,8 @@ function renderOverview() {
   const sentence = headline.length ? headline[0] + (headline[1] ? `, ${headline[1]}` : "") + (headline[2] ? `, and ${headline[2]}` : "") + "." : "No tax history is available for this property.";
   $("tab-overview").innerHTML = `
     <div class="card summary">
-      <h2>${esc(sentence)}</h2><p class="muted small" style="margin-top:6px">Similar properties: property class ${esc(p.cls)}, ${esc(scopeLabel())}${S.peerOpt.lot ? `, lot size within ${S.peerOpt.lot}%` : ""}${S.peerOpt.av ? `, assessed value within ${S.peerOpt.av}%` : ""}; taxable parcels only. ${enough ? "" : "Too few to compare: widen the group with the filters above."}</p></div>
+      <h2>${esc(sentence)}</h2><p class="muted small" style="margin-top:6px">Similar properties: property class ${esc(p.cls)}, ${esc(scopeLabel())}${S.peerOpt.lot ? `, lot size within ${S.peerOpt.lot}%` : ""}${S.peerOpt.av ? `, assessed value within ${S.peerOpt.av}%` : ""}; taxable parcels only. ${enough ? "" : "Too few to compare: widen the group with the filters above."}</p>
+      <div class="no-print" style="margin-top:12px"><button class="btn aibtn" id="btnAi" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/><path d="M19 15l.800 2.200L22 18l-2.200.800L19 21l-.800-2.200L16 18l2.200-.800z"/></svg>Explain this with an AI assistant</button></div></div>
     ${groupCards(cards)}
     <p class="fine"><b>About the assessment reduction figures.</b> Reductions are calculated by comparing the assessed value on one public final assessment roll with the roll before it. They are not official records of grievance complaints, Board of Assessment Review decisions or court proceedings, and they may include changes with other causes, such as a correction or a change to the property. ${LARGE_NOTE} Nothing here is tax, legal or appraisal advice.</p>`;
   $("tab-overview").querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => {
@@ -1314,8 +1338,65 @@ function renderOverview() {
     goTab(b.dataset.go, true);
   }));
   $("tab-overview").querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => $("group-" + b.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" })));
+  $("btnAi").addEventListener("click", () => showAi(true));
   bindTips($("tab-overview"));
   bindEstimate();
+}
+
+// The text an owner can paste into an AI tool: questions, rules and the figures for this property.
+// The page only builds and copies it. The address goes in only when the owner ticks the box, and no other address ever does.
+function aiText(kind, withAddr) {
+  const p = S.parcel, P = S.peers, me = P.me, X = S.sales, v = X?.v, rar = GRV?.residentialAssessmentRatio, loa = ROLL.levelOfAssessment;
+  const cur = S.rows.find((r) => r.tax_year === CUR), prev = S.rows.find((r) => r.tax_year === PREV), first = S.rows[0];
+  const cls = CLASSES[String(p.cls).replace(/\D+$/, "")] || `property class ${p.cls}`, n = P.list.length, medTax = median(P.taxes), medAv = median(P.avs);
+  const ud = (d) => (d >= 0 ? "up" : "down"), ab = (d) => (d >= 0 ? "above" : "below"), pc = (x, d = 1) => Math.abs(x).toFixed(d) + "%";
+  const D = [];
+  D.push(`Property: ${withAddr && p.addr ? `${p.addr}, ${p.hamlet || "Town of Huntington"}. A` : "a"} ${cls.toLowerCase()}${withAddr ? "" : ` in ${p.hamlet || "the Town of Huntington"}`}, ${p.acres ?? "unknown"} acres, ${p.school} school district.`);
+  if (cur) D.push(`Tax ${CUR}: ${money(cur.tax)} (school ${money(cur.school_tax)}, other ${money(cur.tax - cur.school_tax)}).`);
+  if (cur && prev) D.push(`Change from ${PREV}: ${ud(cur.tax - prev.tax)} ${money(Math.abs(cur.tax - prev.tax))} (${pc(pct(cur.tax, prev.tax))}).${first && first !== cur && first.tax > 0 ? ` Since ${first.tax_year}: ${ud(cur.tax - first.tax)} ${pc(pct(cur.tax, first.tax))}.` : ""}`);
+  if (S.why?.top) D.push(`Largest part of the change: ${S.why.top.name}, ${ud(S.why.top.d)} ${money(Math.abs(S.why.top.d))}${Math.abs(S.why.d) >= 0.5 ? ` (${Math.round(Math.abs(S.why.top.d / S.why.d) * 100)}% of the change)` : ""}. ${S.why.avNow === S.why.avWas ? "The assessed value did not change, so the change comes from tax rates." : `The assessed value went from ${S.why.avWas?.toLocaleString()} to ${S.why.avNow?.toLocaleString()}.`}`);
+  D.push(`Tax by year: ${S.rows.map((r) => `${r.tax_year} ${money(r.tax)}`).join("; ")}. Years before ${CUR} are calculated from the State roll and can differ from the bill.`);
+  D.push(`Similar homes: ${n.toLocaleString()} (same property class, ${S.peerOpt.scope === "street" && !withAddr ? "the same street" : scopeLabel()}${S.peerOpt.lot ? `, lot size within ${S.peerOpt.lot}%` : ""}${S.peerOpt.av ? `, assessed value within ${S.peerOpt.av}%` : ""}).${n >= 3 && me.tax != null ? ` Median tax ${money(medTax)}. This home is ${money(Math.abs(me.tax - medTax))} (${pc(pct(me.tax, medTax))}) ${ab(me.tax - medTax)} the median, and higher than ${rankOf(P.taxes, me.tax)}% of them.` : " Too few to compare."}`);
+  if (me.total) D.push(`Assessed value: ${me.total.toLocaleString()}.${n >= 3 ? ` Median of similar homes: ${Math.round(medAv).toLocaleString()}; this home is ${pc(pct(me.total, medAv))} ${ab(me.total - medAv)} it.` : ""}${rar ? ` The Town's residential assessment ratio for a grievance is ${rar}%, which puts this home at about ${money(me.total / (rar / 100))}.` : loa ? ` At the roll's level of assessment (${loa}%) that is about ${money(me.total / (loa / 100))}.` : ""}`);
+  D.push(`Assessment history: ${me.cut ? `the assessed value was reduced from ${me.cut.from.toLocaleString()} to ${me.cut.to.toLocaleString()} on the ${rollOf(me.cut.year)} roll (${pc(me.cut.pct)}). The rolls do not say why.` : `no reduction of the assessed value since the ${rollOf(first?.tax_year ?? CUR)} roll.`}`);
+  if (n >= 3) D.push(`Similar homes with an assessment reduced since ${rollOf(first?.tax_year ?? CUR)}: ${P.cuts.count.toLocaleString()} of ${n.toLocaleString()}.${P.cuts.count ? ` Median reduction ${pc(P.cuts.medPct)}${P.cuts.medSaving > 0 ? `, worth about ${money(P.cuts.medSaving)} a year at today's rates` : ""}.` : ""} Past reductions do not predict the result for any property.`);
+  if (X && X.good.length) D.push(`Sales: ${X.good.length.toLocaleString()} similar homes sold since ${fmtDate(dateOf(X.since))} in arm's-length sales the State reviewed. Median price ${money(X.medPrice)}.${v ? ` They are assessed at a median of ${v.medRatio.toFixed(2)}% of their price; the Town's ratio is ${v.rar}%. The middle half of the sales runs from ${v.q25.toFixed(2)}% to ${v.q75.toFixed(2)}%. At the median, the sales suggest about ${money(v.implied)} for this home; the Town's figure is ${money(v.town)}.${v.lower ? ` At that value the assessed value would be about ${v.fair.toLocaleString()}, worth about ${money(v.saving)} a year.` : " That is not clearly below the Town's figure."}` : " Too few to compare with the Town's ratio."} Sale prices are not adjusted for the date of the sale or for the house itself.`);
+  else if (SALES) D.push("Sales: no reviewed sales of similar homes in this group and period.");
+  const est = store.get("hpl.est", {})[p.tax_map];
+  if (est > 0 && rar && me.total) { const fair = Math.round(est * rar / 100), lower = fair < me.total; D.push(`The owner's own estimate of the market value: ${money(est)}. At the Town's ratio the assessed value would be ${fair.toLocaleString()}${lower ? `, not ${me.total.toLocaleString()}, and the tax about ${money((me.tax - refuseTax()) * (me.total - fair) / me.total)} lower a year` : `, which is not below today's ${me.total.toLocaleString()}`}.`); }
+  else D.push("The owner's own estimate of the market value: not entered.");
+  const g = grievanceDates();
+  D.push(`Grievance period, expected: ${g.isOpen ? `open until ${fmtDate(g.day)}` : `${fmtDate(g.opens)} to ${fmtDate(g.day)}`}. The home is valued as of ${fmtDate(g.valued)}.`);
+  const ask = [
+    "Do the figures suggest my home may be over-assessed? List the signals for and against, and say how strong each is.",
+    "What do the figures say for and against filing a grievance? Say what a reduction would be worth, what evidence I would need, and when I can file. Do not tell me to file or not to file; the decision is mine.",
+    "Did my tax go up, and why?",
+    "Do I pay more than similar homes?"];
+  const open = kind === "info"
+    ? ["Make a one-page infographic for a homeowner in the Town of Huntington, New York, from the figures below: a headline, four panels (one per question), one small chart of the tax by year, and the note at the bottom. If you cannot draw, describe the layout and the text of each panel.", "Use only the figures below. Do not add or estimate any other number.", "Write in plain English, in short sentences, for someone who is not a tax expert.", "", "The four questions, one per panel:"]
+    : ["You are helping a homeowner in the Town of Huntington, New York understand their property tax.", "Use only the figures below. Do not add or estimate any other number.", "Write in plain English, in short sentences, for someone who is not a tax expert.", "", "Answer these four questions, each in a short paragraph:"];
+  return [...open, ...ask.map((q, i) => `${i + 1}. ${q}`), "",
+    "Before you answer, ask me up to three questions about my home that the figures cannot show, such as its condition, recent work, or a recent appraisal or purchase price. If I do not answer, go on with the figures.", "",
+    "Rules:",
+    "- The figures are a signal, not proof, and not an appraisal. They do not account for the size, age or condition of the house.",
+    "- Say \"assessment reduced\", not \"grievance won\". The data shows only that an assessed value went down between two rolls.",
+    "- Do not promise savings and do not give tax or legal advice.",
+    "- Say that only the Board of Assessment Review or a court can change an assessment.",
+    "- Tell me to confirm grievance dates, forms and rules with the Town of Huntington Assessor's Office.",
+    "- End with: \"Figures from LI Tax Lens, an independent tool, not a Town site. They are calculated from public records and can differ from your bill.\"", "",
+    "DATA", ...D].join("\n");
+}
+const AI = { kind: "plain", addr: false };
+let aiFrom = null;
+function fillAi() {
+  $("ai").querySelectorAll("[data-ai]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ai === AI.kind));
+  $("aiAddr").checked = AI.addr; $("aiAddrLabel").textContent = `Include my address${S.parcel?.addr ? ` (${S.parcel.addr})` : ""}`;
+  $("aiText").value = aiText(AI.kind, AI.addr); $("aiText").scrollTop = 0;
+}
+function showAi(on) {
+  if (on) { aiFrom = document.activeElement; AI.addr = false; fillAi(); }
+  $("ai").hidden = $("helpShade").hidden = !on; document.body.classList.toggle("helpopen", on);
+  if (on) { $("ai").scrollTop = 0; $("ai").focus(); } else aiFrom?.focus?.();
 }
 
 // The answers on Insights, in four groups, with a row of buttons that jump to a group.
@@ -1918,8 +1999,15 @@ function showHelp(on) {
   if (on) { $("help").scrollTop = 0; $("help").focus(); } else helpFrom?.focus?.();
 }
 $("btnHelp").addEventListener("click", () => showHelp(true)); $("aboutHelp").addEventListener("click", () => showHelp(true));
-$("btnHelpClose").addEventListener("click", () => showHelp(false)); $("helpShade").addEventListener("click", () => showHelp(false));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("help").hidden) showHelp(false); });
+$("btnHelpClose").addEventListener("click", () => showHelp(false));
+$("helpShade").addEventListener("click", () => { if (!$("ai").hidden) showAi(false); else showHelp(false); });
+document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (!$("ai").hidden) showAi(false); else if (!$("help").hidden) showHelp(false); });
+$("btnAiClose").addEventListener("click", () => showAi(false));
+$("ai").querySelectorAll("[data-ai]").forEach((b) => b.addEventListener("click", () => { AI.kind = b.dataset.ai; fillAi(); }));
+$("aiAddr").addEventListener("change", (e) => { AI.addr = e.target.checked; fillAi(); });
+$("btnAiCopy").addEventListener("click", (e) => { const btn = e.currentTarget, t = $("aiText"), done = (m) => { btn.textContent = m; setTimeout(() => { btn.textContent = "Copy the text"; }, 1800); };
+  // Where the browser blocks the clipboard, the text is selected so that it can be copied by hand.
+  (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(() => done("Copied. Paste it into your AI tool"), () => { t.focus(); t.select(); done("Selected. Press Ctrl+C or Copy"); }); });
 $("btnTheme").addEventListener("click", () => { const t = isDark() ? "light" : "dark"; store.set("hpl.theme", t); setTheme(t); });
 $("btnPrint").addEventListener("click", () => { S.open = new Set(GROUPS); renderBill(); print(); });
 document.querySelector(".brand").addEventListener("click", showEmpty);
