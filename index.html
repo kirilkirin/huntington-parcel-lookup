@@ -237,6 +237,7 @@ else if (typeof exports === 'object'){
   --up: #b3261e; --down: #18794e; --neutral: #9aa1ab; --band: #e4e7ec; --band-2: #c9ced6;
   --g1: #257de0; --g2: #f47230; --g3: #00b894; --g4: #f2a600; --g5: #ee7fac;
   --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+  --home: linear-gradient(180deg, #e6f1fe 0, #f4f9ff 260px, #ffffff 620px) no-repeat, #ffffff; --home-field: #ffffff; --home-line: #d5dbe4;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -247,6 +248,7 @@ else if (typeof exports === 'object'){
     --up: #f08a80; --down: #5fc994; --neutral: #7b828c; --band: #2a2d31; --band-2: #3c4046;
     --g1: #338ced; --g2: #e76624; --g3: #00a888; --g4: #d28e05; --g5: #e24d8b;
     --shadow: none;
+    --home: linear-gradient(180deg, #0f1d33 0, #0b1220 520px, #0a0f1a 100%) no-repeat, #0a0f1a; --home-field: #152238; --home-line: #2a3a55;
   }
 }
 :root[data-theme="dark"] {
@@ -256,6 +258,7 @@ else if (typeof exports === 'object'){
   --up: #f08a80; --down: #5fc994; --neutral: #7b828c; --band: #2a2d31; --band-2: #3c4046;
   --g1: #338ced; --g2: #e76624; --g3: #00a888; --g4: #d28e05; --g5: #e24d8b;
   --shadow: none;
+  --home: linear-gradient(180deg, #0f1d33 0, #0b1220 520px, #0a0f1a 100%) no-repeat, #0a0f1a; --home-field: #152238; --home-line: #2a3a55;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -277,12 +280,21 @@ button, input, select { font: inherit; color: inherit; }
 .logo { width: 28px; height: 28px; display: block; flex: none; border-radius: 7px; }
 .homebtn { border: 0; background: none; padding: 0; cursor: pointer; align-items: center; }
 /* On the start screen the search box sits inside the card, large, where people look for it. */
-.herosearch { max-width: 620px; margin: 16px auto 0; text-align: left; }
+/* The start screen is flat: no boxes, a soft fade of colour behind the text. */
+body.home { background: var(--home); }
+body.home .topbar { background: transparent; border-bottom-color: transparent; }
+#empty, #about { background: none; border: 0; box-shadow: none; }
+#empty { padding: 44px 20px 8px; }
+#empty .pin { width: 46px; height: 46px; display: block; margin: 0 auto 18px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#empty h2 { font-size: 44px; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 12px; }
+#empty .lead { font-size: 17.5px; max-width: 600px; }
+.herosearch { max-width: 620px; margin: 32px auto 0; text-align: left; }
 .herosearch .searchbox { max-width: none; }
-.herosearch .searchbox input { height: 54px; font-size: 17px; padding-left: 48px; border: 2px solid var(--accent); border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 4px var(--accent-soft); scroll-margin-top: 76px; }
-.herosearch .searchbox svg { left: 16px; top: 17px; width: 20px; height: 20px; stroke: var(--accent); }
-.herosearch .suggest { position: absolute; left: 0; right: 0; top: 60px; }
-.herohint { margin-top: 10px; font-size: 12.5px; }
+.herosearch .searchbox input { height: 60px; font-size: 17px; padding-left: 54px; border: 1.5px solid var(--home-line); border-radius: 999px; background: var(--home-field); box-shadow: 0 1px 2px rgba(16, 40, 80, .04); scroll-margin-top: 76px; }
+.herosearch .searchbox input:focus { background: var(--home-field); }
+.herosearch .searchbox svg { left: 21px; top: 20px; width: 20px; height: 20px; stroke: var(--accent); }
+.herosearch .suggest { position: absolute; left: 0; right: 0; top: 66px; }
+.herohint { margin-top: 14px; font-size: 12.5px; }
 .searchbox { position: relative; flex: 4 1 300px; max-width: 560px; }
 .searchbox input { width: 100%; height: 38px; padding: 0 12px 0 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); outline: none; }
 .searchbox input:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -295,7 +307,7 @@ button, input, select { font: inherit; color: inherit; }
 .pill { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
 .btn { height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; font-weight: 600; white-space: nowrap; }
 .btn:hover { background: var(--accent-soft); }
-.btn.themebtn { border-color: var(--line); color: inherit; } .btn.themebtn:hover { background: var(--surface-2); }
+.btn.themebtn, .topbar .btn.helpbtn { border-color: transparent; background: none; color: inherit; } .btn.themebtn:hover, .topbar .btn.helpbtn:hover { background: var(--surface-2); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -307,10 +319,16 @@ button, input, select { font: inherit; color: inherit; }
 .center h2 { font-size: 22px; margin-bottom: 6px; letter-spacing: -0.01em; }
 .center .lead { max-width: 560px; margin: 0 auto; }
 progress { width: min(340px, 80%); margin-top: 14px; }
-.about p { max-width: 860px; margin: 0 auto; text-align: center; color: var(--muted); }
+.about { padding-top: 0; } .about p { max-width: 620px; margin: 0 auto; text-align: center; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+.about .linkbtn { display: block; margin: 20px auto 0; font-size: 15px; }
+.lockrule { display: flex; align-items: center; gap: 22px; max-width: 420px; margin: 40px auto 18px; color: var(--muted); } .lockrule::before, .lockrule::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.lockrule svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .about .linkbtn, .videolink { font-weight: 600; white-space: nowrap; } .about .linkbtn { color: var(--accent); font-size: inherit; }
-.videolink { display: inline-block; margin-top: 14px; color: var(--accent); text-decoration: none; } .videolink:hover { text-decoration: underline; }
-.helpbtn { width: 34px; padding: 0; font-weight: 700; font-size: 15px; }
+.videolink { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 15.5px; color: var(--accent); text-decoration: none; }
+.videolink .play { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); display: inline-flex; align-items: center; justify-content: center; flex: none; } .videolink .play::after { content: ""; border-left: 7px solid var(--accent-ink); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; margin-left: 2px; }
+.help .videolink { margin-top: 14px; } .videolink:hover { text-decoration: underline; }
+.helpbtn { width: 34px; padding: 0; font-weight: 700; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }
+.helpbtn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 /* Help: a panel over the page. It is part of the page, so it opens with no connection. */
 .helpshade { position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, .45); }
 .help { position: fixed; z-index: 61; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: var(--surface); box-shadow: -12px 0 40px rgba(0, 0, 0, .25); padding: 18px 22px 28px; overflow: auto; overscroll-behavior: contain; }
@@ -335,7 +353,9 @@ code.map { font: 500 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospa
 
 .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
-.kpi .k { font-size: 12px; color: var(--muted); font-weight: 500; }
+.kpi { position: relative; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; } .kpi:hover { border-color: var(--accent); }
+.kpi::after { content: "›"; position: absolute; right: 12px; top: 8px; color: var(--muted); font-size: 17px; line-height: 1; }
+.kpi .k { padding-right: 14px; font-size: 12px; color: var(--muted); font-weight: 500; }
 .kpi .v { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .kpi .n { font-size: 12px; color: var(--muted); }
 @media (max-width: 1000px) and (min-width: 601px) { .topbar-in { flex-wrap: wrap; } .searchbox { order: 3; flex-basis: 100%; max-width: none; } }
@@ -345,9 +365,9 @@ code.map { font: 500 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospa
 .stick.stuck .who { display: block; }
 @media (max-width: 1000px) { .stick.stuck .who { display: none; } }   /* no room beside five tabs */
 .stick.stuck::before { content: ""; position: fixed; left: 0; right: 0; top: var(--bar-h, 57px); height: var(--stick-h, 56px); background: var(--surface); border-bottom: 1px solid var(--line); z-index: -1; }
-select.pickarea { height: 34px; font-weight: 600; font-size: 14px; border-color: var(--accent); color: var(--accent); max-width: 100%; }
-.summary .more { border: 0; background: none; color: var(--accent); font-weight: 600; cursor: pointer; padding: 0; }
-.summary .more:hover { text-decoration: underline; }
+.filters .row { gap: 14px; align-items: flex-end; }
+.filters .count { flex: 1 1 100%; }
+.filters .fbtn { display: none; }
 .cmp.years { grid-template-columns: 86px minmax(0, 1fr) auto auto; gap: 7px 12px; }
 .cmp.years .now { font-weight: 700; } .cmp.years .chg { min-width: 96px; }
 .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-top: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; justify-self: start; }
@@ -382,6 +402,9 @@ select.pickarea { height: 34px; font-weight: 600; font-size: 14px; border-color:
 .split div { min-width: 3px; }
 /* insights */
 .summary { border-left: 4px solid var(--accent); }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .jump > span { font-weight: 600; } .jump .chip { font-size: 13px; padding: 6px 14px; }
+.igroup { display: flex; align-items: center; gap: 10px; margin-top: 8px; scroll-margin-top: calc(var(--bar-h, 57px) + var(--stick-h, 56px) + 12px); } .igroup::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.igroup h2 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
 .summary h2 { font-size: 18px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
 .insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 900px) { .insights { grid-template-columns: 1fr; } }
@@ -409,7 +432,7 @@ select.pickarea { height: 34px; font-weight: 600; font-size: 14px; border-color:
 .cmp .t i { display: block; height: 100%; border-radius: 0 4px 4px 0; min-width: 2px; }
 .seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .themebtn { width: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
-.themebtn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.themebtn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .verdict { font-size: 15px; font-weight: 500; line-height: 1.45; }
 .verdict b { font-weight: 700; }
 .strip { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
@@ -448,7 +471,7 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 6px; padding:
 .print-only { display: none; }
 /* map */
 .mapctl { gap: 10px; align-items: end; }
-.mapctl label.f { flex: none; } .mapctl select.pickarea { font-size: 13.5px; }
+.mapctl label.f { flex: none; } .ctlrow { align-items: flex-end; }
 .viewsw { display: inline-flex; border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; height: 34px; }
 .viewsw button { border: 0; background: var(--surface); color: var(--accent); font-weight: 600; padding: 0 14px; cursor: pointer; }
 .viewsw button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
@@ -503,7 +526,8 @@ table.sales tr.picked td { background: var(--accent-soft); }
   .homebtn { display: inline-flex; }
   body.home .brand { display: inline-flex !important; } body.home .homebtn { display: none; } body.home .topbar-in { justify-content: flex-start; } body.home .brand { margin-right: auto; }
   .herosearch .suggest { position: absolute; left: 0; right: 0; top: 60px; max-height: 50vh; }
-  .center { padding: 24px 14px; }
+  .center { padding: 24px 14px; } #empty { padding: 26px 6px 8px; } #empty .pin { width: 40px; height: 40px; margin-bottom: 14px; } #empty h2 { font-size: 32px; } #empty .lead { font-size: 15.5px; max-width: 330px; }
+  .herosearch { margin-top: 26px; } .herosearch .searchbox input { height: 56px; } .herosearch .searchbox svg { top: 18px; } .lockrule { max-width: 300px; margin-top: 30px; } .about p { font-size: 14px; max-width: 340px; }
   .searchbox { order: 0; flex: 1; max-width: none; }
   .searchbox input, label.f input, select { font-size: 16px; }   /* smaller text makes phones zoom in on focus */
   .searchbox input { height: 42px; }
@@ -518,7 +542,9 @@ table.sales tr.picked td { background: var(--accent-soft); }
   .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
   .stick { padding: 4px 0; margin: 0; } .stick.stuck .who { display: none; }
   .cmp.years { grid-template-columns: 78px minmax(0, 1fr) auto auto; gap: 7px 8px; } .cmp.years .chg { min-width: 0; }
-  select.pickarea { flex: 1 1 100%; height: 42px; }
+  .filters .row { gap: 10px; } .filters label.f { flex: 1 1 100%; } .filters label.f.area { flex: 1 1 0; min-width: 0; } .filters select { width: 100%; height: 42px; }
+  .filters .fbtn { display: inline-flex; align-items: center; } .filters .extra { display: none; } .filters.open .extra { display: grid; }
+  .filters label.check.extra { display: none; padding-bottom: 0; } .filters.open label.check.extra { display: inline-flex; }
   .mapctl { width: 100%; } .mapctl label.f { flex: 1 1 100%; } .viewsw { height: 42px; }
   .mappop { left: 8px; right: 8px; bottom: 8px; width: auto; } .mapzoom button { width: 42px; height: 42px; }
   .tab { flex-direction: column; gap: 3px; padding: 7px 2px; font-size: 12px; justify-content: center; }
@@ -541,7 +567,7 @@ table.sales tr.picked td { background: var(--accent-soft); }
 @media print {
   @page { margin: 12mm; }
   body { background: #fff; font-size: 11px; }
-  .topbar, .tabs, .stick, .btn, .no-print, .help, .helpshade, #tip { display: none !important; }
+  .topbar, .tabs, .stick, .btn, .no-print, .help, .helpshade, #tip { display: none !important; } .kpi::after { content: none; }
   .wrap { padding: 0; gap: 10px; max-width: none; }
   .card, .kpi { box-shadow: none; break-inside: avoid; padding: 10px 12px; }
   [role=tabpanel] { display: grid !important; }
@@ -572,7 +598,7 @@ table.sales tr.picked td { background: var(--accent-soft); }
     </div>
     <div class="spacer"></div>
     <span class="pill" id="yearPill">Loading…</span>
-    <button class="btn helpbtn" id="btnHelp" title="Help" aria-label="Help" aria-haspopup="dialog">?</button>
+    <button class="btn helpbtn" id="btnHelp" title="Help" aria-label="Help" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.600 9.400a2.500 2.500 0 1 1 3.600 2.300c-.800.400-1.200.900-1.200 1.800M12 16.600v.1"/></svg></button>
     <button class="btn themebtn" id="btnTheme" title="Switch between light and dark" aria-label="Switch between light and dark"></button>
     <button class="btn" id="btnPrint" hidden title="Print a summary of this property">Print</button>
   </div>
@@ -581,14 +607,16 @@ table.sales tr.picked td { background: var(--accent-soft); }
 <main class="wrap">
   <section class="card center" id="loading"><h2>Loading the property database…</h2><p class="muted" id="loadMsg">This takes a few seconds.</p><progress id="loadBar" max="1" value="0"></progress></section>
   <section class="card center" id="empty" hidden>
+    <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.200 7-11.500a7 7 0 1 0-14 0c0 5.300 7 11.500 7 11.500z"/><circle cx="12" cy="10" r="2.600"/></svg>
     <h2><label for="q">Find a property</label></h2>
     <p class="muted lead">For any property in the Town of Huntington, New York: the tax, its change from last year, the bill by district, and how it compares with similar properties.</p>
     <div class="herosearch" id="heroSearch"></div>
     <p class="muted herohint">Type a house number and the start of the street name, then pick the property from the list.</p>
-    <a class="videolink no-print" id="videoLink" href="https://litaxlens.com/promo.mp4" target="_blank" rel="noopener" hidden>▶ Watch a short video tour ↗</a>
+    <a class="videolink no-print" id="videoLink" href="https://litaxlens.com/promo.mp4" target="_blank" rel="noopener" hidden><span class="play" aria-hidden="true"></span>Watch a short video tour ↗</a>
     <div class="recent" id="recent"></div>
   </section>
   <section class="card about" id="about" hidden aria-label="About this tool">
+    <div class="lockrule" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></div>
     <p><span id="aboutIndependent">LI Tax Lens is an independent tool, not a Town, County or State site.</span> Figures are calculated from public records and can differ from your bill. It holds no owner names, and what you type stays on your device. <button class="linkbtn" id="aboutHelp">Help and about →</button></p>
   </section>
   <div class="stack" id="property" hidden></div>
@@ -621,7 +649,7 @@ table.sales tr.picked td { background: var(--accent-soft); }
   <p>The tool holds no owner, buyer or seller names. What you search or type stays on your device.</p>
   <h3>Not an official source</h3>
   <p id="helpIndependent"></p>
-  <p><a class="videolink" id="helpVideo" href="https://litaxlens.com/promo.mp4" target="_blank" rel="noopener" hidden>▶ Watch a short video tour ↗</a></p>
+  <p><a class="videolink" id="helpVideo" href="https://litaxlens.com/promo.mp4" target="_blank" rel="noopener" hidden><span class="play" aria-hidden="true"></span>Watch a short video tour ↗</a></p>
 </aside>
 <div id="tip" hidden></div>
 <div class="updatebar no-print" id="updateBar" hidden role="status"><span>A newer version of this tool is ready.</span><button class="btn primary" id="btnReload">Reload</button></div>
@@ -1036,6 +1064,7 @@ function render() {
       </div>
       <div class="right">
         <code class="map" title="Tax map number">${esc(p.tax_map)}</code>
+        ${HOSTED ? "" : '<button class="btn no-print" id="btnLink" title="Copy a link to this property">Copy link</button>'}
         ${HOSTED ? `<a class="btn no-print" style="display:inline-flex;align-items:center;text-decoration:none" href="${TOWN_PAGE}" target="_blank" rel="noopener">Official Town bill ↗</a>` : `
         <form method="post" action="${TOWN_SEARCH}" target="_blank" class="no-print" style="margin:0">
           <input type="hidden" name="radSearch" value="SCTM"><input type="hidden" name="txtDistrict" value="${esc(district)}"><input type="hidden" name="txtSection" value="${esc(section)}"><input type="hidden" name="txtBlock" value="${esc(block)}"><input type="hidden" name="txtLot" value="${esc(lot)}">
@@ -1044,23 +1073,63 @@ function render() {
       </div>
     </div>
     <div class="kpis">
-      <div class="kpi"><span class="k">Tax ${esc(CUR)}</span><span class="v">${money(cur?.tax)}</span><span class="n">School ${money(cur?.school_tax)} · other ${money(cur ? cur.tax - cur.school_tax : null)}</span></div>
-      <div class="kpi"><span class="k">Change from ${esc(PREV ?? "")}</span><span class="v ${cls((cur?.tax ?? 0) - (prev?.tax ?? 0))}">${prev && cur ? `${arrow(cur.tax - prev.tax)} ${money(Math.abs(cur.tax - prev.tax))}` : "—"}</span><span class="n">${fmtPct(pct(cur?.tax, prev?.tax))} · ${growth == null ? "" : `${fmtPct(growth)} since ${esc(first.tax_year)}`}</span></div>
-      <div class="kpi"><span class="k">Against similar properties</span><span class="v ${dMed != null && Math.abs(pct(cur.tax, medTax)) >= 2 ? cls(dMed) : ""}">${dMed == null ? "—" : `${arrow(dMed)} ${money(Math.abs(dMed))}`}</span><span class="n">${dMed == null ? "No similar properties" : `${fmtPct(pct(cur.tax, medTax))} ${dMed >= 0 ? "above" : "below"} the median of ${P.list.length.toLocaleString()}`.replace(/[+−](?=\d)/, "")}</span></div>
-      <div class="kpi"><span class="k">Market value</span><span class="v">${loa && cur?.total ? money(cur.total / (loa / 100)) : "—"}</span><span class="n">Assessed value ${cur?.total?.toLocaleString() ?? "—"} · tax code ${esc(p.tax_code)}</span></div>
+      <button class="kpi" data-open="bill" title="Open Bill details"><span class="k">Tax ${esc(CUR)}</span><span class="v">${money(cur?.tax)}</span><span class="n">School ${money(cur?.school_tax)} · other ${money(cur ? cur.tax - cur.school_tax : null)}</span></button>
+      <button class="kpi" data-open="history" title="Open History"><span class="k">Change from ${esc(PREV ?? "")}</span><span class="v ${cls((cur?.tax ?? 0) - (prev?.tax ?? 0))}">${prev && cur ? `${arrow(cur.tax - prev.tax)} ${money(Math.abs(cur.tax - prev.tax))}` : "—"}</span><span class="n">${fmtPct(pct(cur?.tax, prev?.tax))} · ${growth == null ? "" : `${fmtPct(growth)} since ${esc(first.tax_year)}`}</span></button>
+      <button class="kpi" data-open="compare" title="Open Compare properties"><span class="k">Against similar properties</span><span class="v ${dMed != null && Math.abs(pct(cur.tax, medTax)) >= 2 ? cls(dMed) : ""}">${dMed == null ? "—" : `${arrow(dMed)} ${money(Math.abs(dMed))}`}</span><span class="n">${dMed == null ? "No similar properties" : `${fmtPct(pct(cur.tax, medTax))} ${dMed >= 0 ? "above" : "below"} the median of ${P.list.length.toLocaleString()}`.replace(/[+−](?=\d)/, "")}</span></button>
+      <button class="kpi" data-open="${SALES ? "sales" : "compare"}" title="Open ${SALES ? "Sales" : "Compare properties"}"><span class="k">Market value</span><span class="v">${loa && cur?.total ? money(cur.total / (loa / 100)) : "—"}</span><span class="n">Assessed value ${cur?.total?.toLocaleString() ?? "—"} · tax code ${esc(p.tax_code)}</span></button>
     </div>
     <div class="stick no-print" id="stick"><div class="tabs" role="tablist" aria-label="Sections">${tabs().map(([k, l, icon]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab === k}" aria-label="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><span class="long">${l}</span><span class="short">${l.split(" ")[0]}</span></button>`).join("")}</div><span class="who"><b>${esc(p.addr || p.tax_map)}</b><span class="muted">Tax ${esc(CUR)}</span> <b>${money(cur?.tax)}</b></span></div>
+    ${filterRow()}
     <div role="tabpanel" id="tab-overview" class="stack"></div>
     <div role="tabpanel" id="tab-bill" class="stack"></div>
     <div role="tabpanel" id="tab-history" class="stack" data-print="no"></div>
     <div role="tabpanel" id="tab-compare" class="stack"></div>
     ${SALES ? '<div role="tabpanel" id="tab-sales" class="stack" data-print="no"></div>' : ""}`;
-  $("property").querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { S.tab = b.dataset.tab; showTab(); }));
+  $("property").querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => goTab(b.dataset.tab)));
+  $("property").querySelectorAll(".kpi").forEach((b) => b.addEventListener("click", () => goTab(b.dataset.open, true)));
+  bindFilters();
+  // A link that opens this property. A file opened from disk has no address to share, so it points to the public site.
+  $("btnLink")?.addEventListener("click", (e) => { const btn = e.currentTarget, url = (/^https?:$/.test(location.protocol) ? location.origin + location.pathname : "https://litaxlens.com/") + "#p=" + encodeURIComponent(p.tax_map);
+    const done = (t) => { btn.textContent = t; setTimeout(() => { btn.textContent = "Copy link"; }, 1800); };
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => done("Link copied"), () => done("Copy was blocked")); });
   if (!tabs().some((t) => t[0] === S.tab)) S.tab = "overview";
   renderOverview(); renderBill(); renderHistory(); renderCompare(); if (SALES) renderSales(); showTab(); onStick();
 }
+// One row of filters for the group of similar properties, shown on every tab that uses the group.
+function filterRow() {
+  const p = S.parcel, o = S.peerOpt, n = S.peers.list.length, extra = (o.lot ? 1 : 0) + (o.av ? 1 : 0);
+  const opt = (v, l, cur) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${esc(l)}</option>`;
+  return `<div class="card filters no-print${S.filtersOpen ? " open" : ""}" id="filters"><div class="row">
+      <label class="f area">Area<select id="fScope">${opt("school", `${p.school} school district`, o.scope)}${p.hamlet ? opt("hamlet", `${p.hamlet} (hamlet)`, o.scope) : ""}${opt("taxcode", `Tax code ${p.tax_code}`, o.scope)}${p.street ? opt("street", `${p.street} (street)`, o.scope) : ""}</select></label>
+      <button class="btn fbtn" id="fMore" aria-expanded="${!!S.filtersOpen}">Filters${extra ? ` (${extra})` : ""}</button>
+      <label class="f extra">Lot size<select id="fLot">${[[10, "Within 10%"], [25, "Within 25%"], [50, "Within 50%"], [0, "Any"]].map(([v, l]) => opt(v, l, o.lot)).join("")}</select></label>
+      <label class="f extra">Assessed value<select id="fAv">${[[0, "Any"], [10, "Within 10%"], [25, "Within 25%"], [50, "Within 50%"]].map(([v, l]) => opt(v, l, o.av)).join("")}</select></label>
+      ${SALES ? `<label class="f extra salesonly">Sold<select id="sSince">${SINCE.map(([v, l]) => opt(v, l, S.saleOpt.since)).join("")}</select></label>
+      <label class="check extra salesonly"><input type="checkbox" id="sNew" ${S.saleOpt.newest ? "checked" : ""}> Include the newest sales, not yet reviewed by the State</label>` : ""}
+      <span class="muted small count"><b>${n.toLocaleString()}</b> similar propert${n === 1 ? "y" : "ies"}: class ${esc(p.cls)} (${esc(CLASSES[String(p.cls).replace(/\D+$/, "")] || "same class")}), taxable parcels.${SALES && S.sales ? `<span class="salesonly"> <b>${S.sales.good.length.toLocaleString()}</b> reviewed sale${S.sales.good.length === 1 ? "" : "s"}${S.sales.newest.length ? ` and <b>${S.sales.newest.length.toLocaleString()}</b> newer` : ""} since ${fmtDate(dateOf(S.sales.since))}.</span>` : ""}</span>
+    </div></div>`;
+}
+function bindFilters() {
+  const o = S.peerOpt;
+  const re = (id) => { savePeer(); computePeers(); S.showAll = false; S.saleAll = false; const tab = S.tab; render(); S.tab = tab; showTab(); $(id)?.focus({ preventScroll: true }); };
+  $("fScope").addEventListener("change", (e) => { o.scope = e.target.value; re("fScope"); });
+  $("fLot").addEventListener("change", (e) => { o.lot = +e.target.value; re("fLot"); });
+  $("fAv").addEventListener("change", (e) => { o.av = +e.target.value; re("fAv"); });
+  $("sSince")?.addEventListener("change", (e) => { S.saleOpt.since = +e.target.value; saveSale(); re("sSince"); });
+  $("sNew")?.addEventListener("change", (e) => { S.saleOpt.newest = e.target.checked; saveSale(); S.saleAll = false; renderSales(); });
+  $("fMore").addEventListener("click", () => { S.filtersOpen = !S.filtersOpen; $("filters").classList.toggle("open", S.filtersOpen); $("fMore").setAttribute("aria-expanded", S.filtersOpen); });
+}
+// Opens a tab from its start. The page moves only when it was scrolled past the bar with the tabs, or when asked to.
+function goTab(k, always) {
+  S.tab = k; showTab();
+  const start = $("stick").previousElementSibling.getBoundingClientRect().bottom + scrollY - document.querySelector(".topbar").offsetHeight;
+  if (always || scrollY > start) scrollTo({ top: Math.max(0, start), behavior: always ? "smooth" : "auto" });
+  onStick();
+}
 function showTab() {
   for (const [k] of tabs()) $("tab-" + k).hidden = S.tab !== k;
+  $("filters").hidden = S.tab === "bill";
+  $("filters").querySelectorAll(".salesonly").forEach((e) => { e.hidden = S.tab !== "sales"; });
   $("property").querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === S.tab));
 }
 
@@ -1235,20 +1304,33 @@ function renderOverview() {
 
   const sentence = headline.length ? headline[0] + (headline[1] ? `, ${headline[1]}` : "") + (headline[2] ? `, and ${headline[2]}` : "") + "." : "No tax history is available for this property.";
   $("tab-overview").innerHTML = `
-    <div class="card summary"><div class="row no-print" style="margin-bottom:10px"><label for="iScope" class="muted small" style="font-weight:600">Compare with similar properties in</label>
-      <select id="iScope" class="pickarea" aria-label="Area to compare with">${[["school", `${p.school} school district`], ...(p.hamlet ? [["hamlet", `${p.hamlet} (hamlet)`]] : []), ["taxcode", `Tax code ${p.tax_code}`], ...(p.street ? [["street", `${p.street} (street)`]] : [])].map(([k, l]) => `<option value="${k}" ${S.peerOpt.scope === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>
-      <button class="more" data-go="compare" style="margin-left:auto">More filters →</button></div>
-      <h2>${esc(sentence)}</h2><p class="muted small" style="margin-top:6px">Similar properties: property class ${esc(p.cls)}, ${esc(scopeLabel())}${S.peerOpt.lot ? `, lot size within ${S.peerOpt.lot}%` : ""}${S.peerOpt.av ? `, assessed value within ${S.peerOpt.av}%` : ""}; taxable parcels only. ${enough ? "" : "Too few to compare: widen the group under Compare properties."}</p></div>
-    <div class="insights">${cards.join("")}</div>
+    <div class="card summary">
+      <h2>${esc(sentence)}</h2><p class="muted small" style="margin-top:6px">Similar properties: property class ${esc(p.cls)}, ${esc(scopeLabel())}${S.peerOpt.lot ? `, lot size within ${S.peerOpt.lot}%` : ""}${S.peerOpt.av ? `, assessed value within ${S.peerOpt.av}%` : ""}; taxable parcels only. ${enough ? "" : "Too few to compare: widen the group with the filters above."}</p></div>
+    ${groupCards(cards)}
     <p class="fine"><b>About the assessment reduction figures.</b> Reductions are calculated by comparing the assessed value on one public final assessment roll with the roll before it. They are not official records of grievance complaints, Board of Assessment Review decisions or court proceedings, and they may include changes with other causes, such as a correction or a change to the property. ${LARGE_NOTE} Nothing here is tax, legal or appraisal advice.</p>`;
-  $("iScope").addEventListener("change", (e) => { S.peerOpt.scope = e.target.value; savePeer(); computePeers(); render(); });
   $("tab-overview").querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.scope && S.peerOpt.scope !== b.dataset.scope) { S.peerOpt.scope = b.dataset.scope; S.peerOpt.lot = 0; computePeers(); render(); }
     if (b.dataset.sort) { S.sort = { key: b.dataset.sort, dir: -1 }; renderCompare(); }
-    S.tab = b.dataset.go; showTab(); document.querySelector(".tabs")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    goTab(b.dataset.go, true);
   }));
+  $("tab-overview").querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => $("group-" + b.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" })));
   bindTips($("tab-overview"));
   bindEstimate();
+}
+
+// The answers on Insights, in four groups, with a row of buttons that jump to a group.
+const CARD_GROUPS = [
+  ["tax", "Your tax", ["Did my taxes increase?", "Why did it change?", "Is my increase normal for the area?", "Do I pay more than similar properties?", "Am I missing an exemption?", "How do I rank on my street?"]],
+  ["assessment", "Your assessment", ["Am I over-assessed?", "Is the Town's value too high?", "Was my assessment ever reduced?", "Do similar homes get reductions?"]],
+  ["sales", "Sales", ["What do recent sales say about my assessment?", "What did similar homes sell for?", "How are prices moving here?"]],
+  ["grievance", "Grievance", ["What would a reduction be worth?", "When can I file a grievance?"]]];
+function groupCards(cards) {
+  const title = (c) => /<h3>(.*?)<\/h3>/.exec(c)?.[1], sets = CARD_GROUPS.map(() => []);
+  // A card whose title is in no list stays with the first group, so that a new card is never lost.
+  for (const c of cards) { const t = title(c), at = CARD_GROUPS.findIndex((g) => g[2].includes(t)); sets[at < 0 ? 0 : at].push([at < 0 ? 99 : CARD_GROUPS[at][2].indexOf(t), c]); }
+  const groups = CARD_GROUPS.map(([k, name], i) => ({ k, name, list: sets[i].sort((a, b) => a[0] - b[0]).map((x) => x[1]) })).filter((g) => g.list.length);
+  return `<div class="jump no-print"><span class="muted small">Jump to</span>${groups.map((g) => `<button class="chip" data-jump="${g.k}">${esc(g.name)} <span class="muted">${g.list.length}</span></button>`).join("")}</div>
+    ${groups.map((g) => `<div class="igroup" id="group-${g.k}"><h2>${esc(g.name)}</h2><span class="muted small">${g.list.length} answer${g.list.length === 1 ? "" : "s"}</span></div><div class="insights">${g.list.join("")}</div>`).join("")}`;
 }
 
 // Compares the owner's own value with the Town's. Assessed value = market value x level of assessment.
@@ -1455,7 +1537,7 @@ function saleTrend() {
 const qLabel = (q) => `${["Jan–Mar", "Apr–Jun", "Jul–Sep", "Oct–Dec"][q % 4]} ${Math.floor(q / 4)}`;
 function trendChart(mini) {
   const T = saleTrend(), pts = T.pts; if (pts.length < 3) return "";
-  const small = NARROW.matches, W = small ? 360 : mini ? 560 : 720, H = mini ? (small ? 110 : 130) : small ? 250 : 280, L = mini ? 6 : 44, R = mini ? 8 : 16, Tp = mini ? 8 : 26, B = mini ? 18 : 26;
+  const small = NARROW.matches, W = small ? 360 : mini ? 560 : Math.max(560, Math.min(1160, innerWidth - 110)), H = mini ? (small ? 110 : 130) : small ? 250 : 280, L = mini ? 6 : 44, R = mini ? 8 : 16, Tp = mini ? 8 : 26, B = mini ? 18 : 26;
   const vals = pts.map((p) => p.v), hiV = Math.max(...vals), loV = Math.min(...vals), step = niceStep(Math.max(hiV - loV, hiV * 0.05) / 4), base = Math.max(0, Math.floor(loV / step - 0.25) * step), top = Math.ceil(hiV / step + 0.25) * step;
   const q0 = pts[0].q, q1 = pts.at(-1).q, x = (q) => L + (W - L - R) * (q1 === q0 ? 0.5 : (q - q0) / (q1 - q0)), y = (v) => Tp + (H - Tp - B) * (1 - (v - base) / (top - base));
   const rev = pts.filter((p) => p.reviewed), tail = pts.filter((p) => !p.reviewed && p.q > (rev.at(-1)?.q ?? -1)), line = (a) => a.map((p, i) => `${i ? "L" : "M"}${x(p.q).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
@@ -1542,17 +1624,11 @@ function renderSales() {
   const opt = (val, l, cur) => `<option value="${val}" ${String(cur) === String(val) ? "selected" : ""}>${esc(l)}</option>`;
   const residential = /^2/.test(String(p.cls ?? ""));
   root.innerHTML = `
-    <div class="card no-print"><div class="row" style="gap:14px">
-      <label class="f">Area<select id="sScope">${opt("school", `${p.school} school district`, o.scope)}${p.hamlet ? opt("hamlet", `${p.hamlet} (hamlet)`, o.scope) : ""}${opt("taxcode", `Tax code ${p.tax_code}`, o.scope)}${p.street ? opt("street", `${p.street} (street)`, o.scope) : ""}</select></label>
-      <label class="f">Lot size<select id="sLot">${[[10, "Within 10%"], [25, "Within 25%"], [50, "Within 50%"], [0, "Any"]].map(([val, l]) => opt(val, l, o.lot)).join("")}</select></label>
-      <label class="f">Sold<select id="sSince">${SINCE.map(([val, l]) => opt(val, l, so.since)).join("")}</select></label>
-      <label class="check"><input type="checkbox" id="sNew" ${so.newest ? "checked" : ""}> Include the newest sales, not yet reviewed by the State</label>
-      <span class="muted small" style="align-self:end;padding-bottom:7px;margin-left:auto"><b>${n.toLocaleString()}</b> reviewed sale${n === 1 ? "" : "s"}${X.newest.length ? ` and <b>${X.newest.length.toLocaleString()}</b> newer` : ""} since ${fmtDate(dateOf(X.since))}</span>
-    </div></div>
     <div class="grid2 even">
       <div class="card"><h3>What the sales say</h3><p class="sub">Arm's-length sales of similar properties, reviewed by the State</p>
         ${v ? `<p class="verdict">${saleSentence(v)}</p>
           <div style="margin-top:12px">${cells([["Median sale price", money(X.medPrice), `${n.toLocaleString()} similar homes`], ["Assessed, share of price", v.medRatio.toFixed(2) + "%", `Town ratio ${v.rar}%`], ["What the sales suggest", money(v.implied), `Town's value ${money(v.town)}`]])}</div>
+          ${ratioStrip(v)}
           <p class="muted" style="margin-top:10px">${v.lower ? `At ${money(v.implied)} the assessed value would be about <b>${v.fair.toLocaleString()}</b> instead of ${me.total.toLocaleString()}, worth about <b>${money(v.saving)} a year</b> at ${esc(CUR)} rates. ` : ""}The middle half of the sales runs from ${v.q25.toFixed(2)}% to ${v.q75.toFixed(2)}%, so this is a signal, not proof.</p>`
         : `<p class="verdict">${n ? `The median sale price of ${n.toLocaleString()} similar propert${n === 1 ? "y" : "ies"} is ${money(X.medPrice)}.` : "No reviewed sales of similar properties in this group."}</p><p class="muted" style="margin-top:6px">${!residential ? "The comparison with the Town's ratio is shown for residential properties only." : !rar ? "The Town's residential assessment ratio is not available, so the sales are not compared with it." : `Too few reviewed sales to compare with the Town's ratio (${n}). Widen the area, the lot size or the period.`}</p>`}</div>
       <div class="card no-sale-print"><h3>Sale price against assessed value</h3><p class="sub">Each dot is one sale. A dot above the Town ratio line is assessed high for its price.</p>${saleScatter() || '<p class="muted">Too few sales for a chart.</p>'}</div>
@@ -1565,13 +1641,9 @@ function renderSales() {
         ${rows.length > shown.length ? `<div class="row no-print listonly" style="justify-content:center;margin-top:10px"><button class="btn" id="btnSaleAll">Show all ${rows.length.toLocaleString()}</button></div>` : ""}</div>
     <div class="card no-sale-print"><h3>Median sale price by quarter</h3><p class="sub">Properties of the same class in the ${esc(p.school)} school district</p>
       <div class="legend"><span><i class="sw line" style="background:var(--accent)"></i>Reviewed sales</span><span><i style="border:2px solid var(--accent);border-radius:50%;background:none"></i>Includes sales not yet reviewed</span></div>
-      <div style="max-width:760px">${trendChart() || '<p class="muted">Too few sales for a chart.</p>'}</div></div>
+      ${trendChart() || '<p class="muted">Too few sales for a chart.</p>'}</div>
     <p class="fine">Reviewed sales come from New York State sales data and run to ${esc(fmtDate(dateOf(SALES.stateThrough)))}. The State marks them as arm's-length sales that are usable for assessment ratios. Newer sales come from Suffolk County deed records, run to ${esc(fmtDate(dateOf(SALES.countyThrough)))}, and are marked “not yet reviewed”; they are not used in the figures. Assessed values are from the ${esc(String(ROLL.rollYear))} final roll, and sale prices are not adjusted for the date of the sale. The Town values a home as of July 1 of the year before the roll. This is not an appraisal and not tax or legal advice. Only the Board of Assessment Review or a court can change an assessment. Buyer and seller names are not stored.</p>`;
   const re = () => { savePeer(); saveSale(); computePeers(); S.saleAll = false; const tab = S.tab; render(); S.tab = tab; showTab(); };
-  $("sScope").addEventListener("change", (e) => { o.scope = e.target.value; re(); });
-  $("sLot").addEventListener("change", (e) => { o.lot = +e.target.value; re(); });
-  $("sSince").addEventListener("change", (e) => { so.since = +e.target.value; re(); });
-  $("sNew").addEventListener("change", (e) => { so.newest = e.target.checked; saveSale(); S.saleAll = false; renderSales(); });
   root.querySelectorAll("th.sort").forEach((th) => { const go = () => { const k = th.dataset.k; S.saleSort = { key: k, dir: S.saleSort.key === k ? -S.saleSort.dir : (k === "addr" ? 1 : -1) }; renderSales(); }; th.addEventListener("click", go); th.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
   root.querySelectorAll("td.pick input").forEach((c) => c.addEventListener("change", () => { c.checked ? S.salePick.add(c.dataset.key) : S.salePick.delete(c.dataset.key); renderSales(); }));
   root.querySelectorAll(".linkbtn").forEach((b) => b.addEventListener("click", () => openParcel(b.dataset.map)));
@@ -1681,9 +1753,9 @@ function mapSwitch(kind, card, before) {
   const on = mapOn(kind), bys = MAP_BY[kind].filter(([k]) => k !== "sold" || S.sales);
   if (!bys.some(([k]) => k === S.mapBy[kind])) S.mapBy[kind] = bys[0][0];
   const box = document.createElement("div"); box.className = "row no-print mapctl";
-  box.innerHTML = `${on ? `<label class="f">Colour by<select class="pickarea" id="by-${kind}">${bys.map(([k, l]) => `<option value="${k}" ${S.mapBy[kind] === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>` : ""}
+  box.innerHTML = `${on ? `<label class="f">Colour by<select id="by-${kind}">${bys.map(([k, l]) => `<option value="${k}" ${S.mapBy[kind] === k ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>` : ""}
     <div class="viewsw" role="group" aria-label="Show as"><button data-view="list" aria-pressed="${!on}">List</button><button data-view="map" aria-pressed="${on}">Map</button></div>`;
-  before.before(box);
+  before.before(box); box.parentNode.classList.add("ctlrow");
   if (kind === "compare") box.append(before);   // keep the export button beside the switch
   const again = () => (kind === "sales" ? renderSales() : renderCompare());
   box.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => { if (S.views[kind] === b.dataset.view) return; S.views[kind] = b.dataset.view; store.set("hpl.views", S.views); again(); }));
@@ -1722,14 +1794,15 @@ function drawMap(kind) {
   const fs = small ? 10 : 9.5, names = [...best].filter(([n, b]) => b.len >= n.length * fs * 0.5).sort((a, b) => b[1].len - a[1].len).slice(0, 45)
     .map(([n, b]) => { let a = b.ang; if (a > 90) a -= 180; if (a < -90) a += 180; return `<text class="street" x="${b.mx.toFixed(1)}" y="${(b.my + fs * 0.35).toFixed(1)}" transform="rotate(${a.toFixed(1)} ${b.mx.toFixed(1)} ${b.my.toFixed(1)})" font-size="${fs}">${esc(n)}</text>`; }).join("");
   // Lots: the plain ones as one shape, the coloured ones each on its own so that they can be selected.
-  let plain = "", shown = "", labels = "", count = 0; const inView = [];
+  let plain = "", shown = "", labels = "", count = 0; const inView = [], placed = [];
   for (let i = 0; i < lots.n; i++) if (seen(lots, i)) {
     const id = lots.a[i], it = id && id !== p.id ? layer.items.get(id) : null;
     if (!it) { if (i !== mine) plain += path(lots, i, true); continue; }
     count++; const m = mid(i), px = sx(m[0]), py = sy(m[1]); inView.push({ i, id, d: Math.hypot(px - W / 2, py - H / 2) });
     shown += `<path class="lot" data-id="${id}" d="${path(lots, i, true)}" fill="${it.color}"/>`;
     const t = layer.label && V.mpp <= (kind === "sales" ? 9 : S.mapBy[kind] === "sold" ? 2.4 : 1.3) ? layer.label(it) : "";
-    if (t && px > 14 && px < W - 14 && py > 10 && py < H - 6) labels += `<text class="lotlabel" x="${px.toFixed(1)}" y="${(py + 3.5).toFixed(1)}">${esc(t)}</text>`;
+    // A label that would cover one already placed is left out; it shows after zooming in.
+    if (t && px > 14 && px < W - 14 && py > 10 && py < H - 6) { const hw = t.length * 3.6 + 3; if (!placed.some((q) => Math.abs(q[0] - px) < q[2] + hw && Math.abs(q[1] - py) < 13)) { placed.push([px, py, hw]); labels += `<text class="lotlabel" x="${px.toFixed(1)}" y="${(py + 3.5).toFixed(1)}">${esc(t)}</text>`; } }
   }
   const ring = (i, color) => `<path d="${path(lots, i, true)}" fill="none" stroke="var(--surface)" stroke-width="6" stroke-linejoin="round"/><path d="${path(lots, i, true)}" fill="none" stroke="${color}" stroke-width="2.500" stroke-linejoin="round"/>`;
   const sel = V.sel != null && layer.items.has(V.sel) ? L.byId.get(V.sel) : null;
@@ -1742,7 +1815,7 @@ function drawMap(kind) {
       ? `<div class="top"><b>${esc(r.addr || "(no address)")}</b><span class="muted small">Sold ${fmtDate(dateOf(sale.d))}</span></div><div class="big">${money(sale.price)}${sale.reviewed ? "" : NOT_REVIEWED}</div><div class="muted small">Assessed value ${r.total.toLocaleString()}, which is ${(r.total / sale.price * 100).toFixed(2)}% of the price.${GRV?.residentialAssessmentRatio ? ` Town ratio ${GRV.residentialAssessmentRatio}%.` : ""}</div>`
       : `<div class="top"><b>${esc(r.addr || "(no address)")}</b><span class="muted small">${esc(r.hamlet)}</span></div><div class="big">${money(r.tax[CUR])}</div><div class="small" style="font-weight:600">${delta(r.tax[CUR], me.tax)}${Math.abs(r.tax[CUR] - me.tax) < 0.005 ? " as this property" : ` <span class="muted">${r.tax[CUR] > me.tax ? "more" : "less"} than this property</span>`}</div><div class="muted small">Assessed value ${r.total?.toLocaleString() ?? "—"} against ${me.total?.toLocaleString() ?? "—"}. Changed ${fmtPct(r.chg)} from ${esc(PREV)}.${r.cut ? ` <span class="down" style="font-weight:600">Assessment reduced ${(-r.cut.pct).toFixed(1)}% in ${rollOf(r.cut.year)}.</span>` : ""}</div>`;
     const where = small ? "" : `left:${pct100(Math.max(8, Math.min(W - 336, px + 18)), W)};top:${pct100(Math.max(8, Math.min(H - 190, py - 50)), H)}`;
-    pop = `<div class="mappop" style="${where}">${body}<div class="row" style="margin-top:6px"><button class="btn primary" data-act="open" style="flex:1">Open property</button>${kind === "sales" ? `<button class="btn" data-act="tick">${S.salePick.has(it.key) ? "Untick this sale" : "Tick this sale"}</button>` : '<button class="btn" data-act="next">Next</button>'}</div><button class="mapx" data-act="close" aria-label="Close">✕</button></div>`;
+    pop = `<div class="mappop" style="${where}">${body}<div class="row" style="margin-top:6px"><button class="btn primary" data-act="open" style="flex:1">Open property</button>${kind === "sales" ? `<button class="btn" data-act="tick">${S.salePick.has(it.key) ? "Untick this sale" : "Tick this sale"}</button>` : ""}</div><button class="mapx" data-act="close" aria-label="Close">✕</button></div>`;
   }
   box.innerHTML = `<svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of ${kind === "sales" ? "comparable sales" : "similar properties"} around this property"><g id="mapg-${kind}">
     <path d="${local}" class="road" style="stroke-width:${Math.max(1.2, 8 / V.mpp).toFixed(1)}"/><path d="${major}" class="road" style="stroke-width:${Math.max(2, 14 / V.mpp).toFixed(1)}"/><path d="${plain}" class="plain"/>${shown}${mine != null ? `<path d="${path(lots, mine, true)}" fill="var(--ink)"/>${ring(mine, "var(--ink)")}` : ""}${sel != null ? ring(sel, "var(--accent)") : ""}${names}${labels}</g></svg>
@@ -1754,16 +1827,28 @@ function drawMap(kind) {
   box.querySelector("[data-act=in]").addEventListener("click", () => zoom(1 / 1.6)); box.querySelector("[data-act=out]").addEventListener("click", () => zoom(1.6));
   box.querySelector("[data-act=close]")?.addEventListener("click", () => { V.sel = null; redraw(); });
   box.querySelector("[data-act=open]")?.addEventListener("click", () => openParcel(layer.items.get(V.sel).r.tax_map));
-  box.querySelector("[data-act=next]")?.addEventListener("click", () => { const order = inView.sort((a, b) => a.d - b.d), at = order.findIndex((o) => o.id === V.sel); V.sel = order[(at + 1) % order.length].id; redraw(); });
   box.querySelector("[data-act=tick]")?.addEventListener("click", () => { const k = layer.items.get(V.sel).key; S.salePick.has(k) ? S.salePick.delete(k) : S.salePick.add(k); renderSales(); });
-  // Drag to move the map; a press without a move selects a lot.
-  let from = null, moved = false;
-  svg.addEventListener("pointerdown", (e) => { from = { x: e.clientX, y: e.clientY, k: W / svg.getBoundingClientRect().width, id: e.target.closest?.("[data-id]")?.dataset.id }; moved = false; svg.setPointerCapture(e.pointerId); });
-  svg.addEventListener("pointermove", (e) => { if (!from) return; const dx = (e.clientX - from.x) * from.k, dy = (e.clientY - from.y) * from.k; if (!moved && Math.hypot(dx, dy) < 5) return; moved = true; g.setAttribute("transform", `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`); box.classList.add("moving"); });
-  const end = (e) => { if (!from) return; const f = from; from = null; box.classList.remove("moving");
+  // Zoom keeps the point under the pointer in place. sx grows with X and sy falls with Y, as in the drag below.
+  const zoomAt = (f, x, y) => { const to = Math.max(0.35, Math.min(6, V.mpp * f)), d = V.mpp - to; if (!d) return; V.cx += (x - W / 2) * d / L.kx; V.cy -= (y - H / 2) * d / L.ky; V.mpp = to; };
+  const spot = (cx, cy) => { const r = svg.getBoundingClientRect(), k = W / r.width; return [(cx - r.left) * k, (cy - r.top) * k]; };
+  // The wheel zooms once the map was pressed, or with Ctrl, which is also what a pinch on a touch pad sends. Otherwise it scrolls the page.
+  svg.addEventListener("wheel", (e) => { if (!e.ctrlKey && !e.metaKey && !V.live) return; e.preventDefault(); const [x, y] = spot(e.clientX, e.clientY); zoomAt(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.004)), x, y);
+    if (!V.raf) V.raf = requestAnimationFrame(() => { V.raf = 0; if ($("map-" + kind)) redraw(); }); }, { passive: false });
+  box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") V.live = false; });
+  // Drag to move the map; a press without a move selects a lot. Two fingers zoom.
+  let from = null, moved = false, pinch = null; const touch = new Map();
+  svg.addEventListener("pointerdown", (e) => { V.live = true; touch.set(e.pointerId, [e.clientX, e.clientY]); svg.setPointerCapture(e.pointerId);
+    if (touch.size === 2) { const [a, b] = [...touch.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, at: spot((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), s: 1 }; from = null; g.removeAttribute("transform"); box.classList.add("moving"); return; }
+    from = { x: e.clientX, y: e.clientY, k: W / svg.getBoundingClientRect().width, id: e.target.closest?.("[data-id]")?.dataset.id }; moved = false; });
+  svg.addEventListener("pointermove", (e) => { if (touch.has(e.pointerId)) touch.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch) { if (touch.size < 2) return; const [a, b] = [...touch.values()]; pinch.s = Math.max(V.mpp / 6, Math.min(V.mpp / 0.35, Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); const [x, y] = pinch.at; g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${pinch.s.toFixed(3)}) translate(${(-x).toFixed(1)} ${(-y).toFixed(1)})`); return; }
+    if (!from) return; const dx = (e.clientX - from.x) * from.k, dy = (e.clientY - from.y) * from.k; if (!moved && Math.hypot(dx, dy) < 5) return; moved = true; g.setAttribute("transform", `translate(${dx.toFixed(1)} ${dy.toFixed(1)})`); box.classList.add("moving"); });
+  const end = (e) => { touch.delete(e.pointerId);
+    if (pinch) { const p = pinch; pinch = null; from = null; touch.clear(); box.classList.remove("moving"); zoomAt(1 / p.s, p.at[0], p.at[1]); redraw(); return; }
+    if (!from) return; const f = from; from = null; box.classList.remove("moving");
     if (moved) { V.cx -= (e.clientX - f.x) * f.k * V.mpp / L.kx; V.cy += (e.clientY - f.y) * f.k * V.mpp / L.ky; redraw(); }
     else if (f.id) { V.sel = +f.id; redraw(); } else if (V.sel != null) { V.sel = null; redraw(); } };
-  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", () => { from = null; g.removeAttribute("transform"); box.classList.remove("moving"); });
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", (e) => { touch.delete(e.pointerId); pinch = null; from = null; g.removeAttribute("transform"); box.classList.remove("moving"); });
 }
 
 // ---------- compare ----------
@@ -1789,12 +1874,6 @@ function renderCompare() {
   const p = S.parcel, P = S.peers, o = S.peerOpt, rows = sortedPeers(), shown = S.showAll ? rows : rows.slice(0, 50);
   const opt = (v, l, cur) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${esc(l)}</option>`;
   $("tab-compare").innerHTML = `
-    <div class="card no-print"><div class="row" style="gap:14px">
-      <label class="f">Area<select id="oScope">${opt("school", `${p.school} school district`, o.scope)}${p.hamlet ? opt("hamlet", `${p.hamlet} (hamlet)`, o.scope) : ""}${opt("taxcode", `Tax code ${p.tax_code}`, o.scope)}${p.street ? opt("street", `${p.street} (street)`, o.scope) : ""}</select></label>
-      <label class="f">Lot size<select id="oLot">${[[10, "Within 10%"], [25, "Within 25%"], [50, "Within 50%"], [0, "Any"]].map(([v, l]) => opt(v, l, o.lot)).join("")}</select></label>
-      <label class="f">Assessed value<select id="oAv">${[[0, "Any"], [10, "Within 10%"], [25, "Within 25%"], [50, "Within 50%"]].map(([v, l]) => opt(v, l, o.av)).join("")}</select></label>
-      <span class="muted small" style="align-self:end;padding-bottom:7px">Always: property class ${esc(p.cls)} (${esc(CLASSES[String(p.cls).replace(/\D+$/, "")] || "same class")}), taxable parcels. <b>${P.list.length.toLocaleString()}</b> similar properties.</span>
-    </div></div>
     <div class="grid2 even">
       <div class="card"><h3>Verdict</h3><p class="sub">For tax year ${esc(CUR)}</p>${verdict()}${strips()}</div>
       <div class="card"><h3>Tax of similar properties</h3><p class="sub">Number of properties by ${esc(CUR)} tax; the blue bar holds this property</p>${histogram() || '<p class="muted">Too few properties for a chart.</p>'}</div>
@@ -1809,9 +1888,6 @@ function renderCompare() {
       ${rows.length > shown.length ? `<div class="row no-print listonly" style="justify-content:center;margin-top:10px"><button class="btn" id="btnAll">Show all ${rows.length.toLocaleString()}</button></div>` : ""}</div>`;
   const root = $("tab-compare");
   const re = () => { savePeer(); computePeers(); S.showAll = false; const tab = S.tab; render(); S.tab = tab; showTab(); };
-  $("oScope").addEventListener("change", (e) => { o.scope = e.target.value; re(); });
-  $("oLot").addEventListener("change", (e) => { o.lot = +e.target.value; re(); });
-  $("oAv").addEventListener("change", (e) => { o.av = +e.target.value; re(); });
   root.querySelectorAll("th.sort").forEach((th) => { const go = () => { const k = th.dataset.k; S.sort = { key: k, dir: S.sort.key === k ? -S.sort.dir : (k === "addr" ? 1 : -1) }; renderCompare(); }; th.addEventListener("click", go); th.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
   root.querySelectorAll("tr.link").forEach((tr) => { const go = () => openParcel(tr.dataset.map); tr.addEventListener("click", go); tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
   $("btnAll")?.addEventListener("click", () => { S.showAll = true; renderCompare(); });
