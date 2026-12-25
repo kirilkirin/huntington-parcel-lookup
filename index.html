@@ -275,8 +275,7 @@ button, input, select { font: inherit; color: inherit; }
 /* top bar */
 .topbar { position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
 .topbar-in { max-width: 1240px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
-.brand { font-weight: 700; font-size: 15px; white-space: nowrap; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
-.brand .name span { color: var(--muted); font-weight: 500; }
+.brand { font-weight: 600; font-size: 15px; white-space: nowrap; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
 .logo { width: 28px; height: 28px; display: block; flex: none; border-radius: 7px; }
 .homebtn { border: 0; background: none; padding: 0; cursor: pointer; align-items: center; }
 /* On the start screen the search box sits inside the card, large, where people look for it. */
@@ -478,6 +477,11 @@ footer { color: var(--muted); font-size: 12px; display: grid; gap: 6px; padding:
 .updatebar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(16, 24, 40, .2); padding: 8px 8px 8px 14px; max-width: calc(100vw - 24px); }
 .print-only { display: none; }
 /* map */
+/* The heading of a list card: the text takes the room that is left and wraps inside it, so the buttons stay on the right
+   however long the text gets. */
+.cardhead { justify-content: space-between; margin-bottom: 8px; flex-wrap: nowrap; align-items: flex-end; } .cardhead > div:first-child { flex: 1 1 0; min-width: 0; }
+.cardhead > :not(:first-child) { flex: none; margin-left: auto; }
+@media (max-width: 900px) { .cardhead { flex-wrap: wrap; } .cardhead > div:first-child { flex: 1 1 100%; } .cardhead > :not(:first-child) { margin-left: 0; } }
 .mapctl { gap: 10px; align-items: end; }
 .mapctl label.f { flex: none; } .ctlrow { align-items: flex-end; }
 .viewsw { display: inline-flex; border: 1px solid var(--accent); border-radius: 8px; overflow: hidden; height: 34px; }
@@ -599,7 +603,7 @@ table.sales tr.picked td { background: var(--accent-soft); }
 <header class="topbar">
   <div class="topbar-in">
     <button class="homebtn" id="btnHome" title="Start screen" aria-label="LI Tax Lens, start screen"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></button>
-    <div class="brand" title="Start screen"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="name">LI <span>Tax Lens</span></span></div>
+    <div class="brand" title="Start screen"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span class="name">LI Tax Lens</span></div>
     <div class="searchbox">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
       <input id="q" type="search" placeholder="Search address or tax map number" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-label="Search an address or tax map number" disabled>
@@ -1405,8 +1409,8 @@ function aiText(kind, withAddr) {
   if (X && X.good.length) D.push(`Sales: ${X.good.length.toLocaleString()} similar homes sold since ${fmtDate(dateOf(X.since))} in arm's-length sales the State reviewed. Median price ${money(X.medPrice)}.${v ? ` They are assessed at a median of ${v.medRatio.toFixed(2)}% of their price; the Town's ratio is ${v.rar}%. The middle half of the sales runs from ${v.q25.toFixed(2)}% to ${v.q75.toFixed(2)}%. At the median, the sales suggest about ${money(v.implied)} for this home; the Town's figure is ${money(v.town)}.${v.lower ? ` At that value the assessed value would be about ${v.fair.toLocaleString()}, worth about ${money(v.saving)} a year.` : " That is not clearly below the Town's figure."}` : " Too few to compare with the Town's ratio."} Sale prices are not adjusted for the date of the sale or for the house itself.`);
   else if (SALES) D.push("Sales: no reviewed sales of similar homes in this group and period.");
   const est = store.get("hpl.est", {})[p.tax_map];
-  if (est > 0 && rar && me.total) { const fair = Math.round(est * rar / 100), lower = fair < me.total; D.push(`The owner's own estimate of the market value: ${money(est)}. At the Town's ratio the assessed value would be ${fair.toLocaleString()}${lower ? `, not ${me.total.toLocaleString()}, and the tax about ${money((me.tax - refuseTax()) * (me.total - fair) / me.total)} lower a year` : `, which is not below today's ${me.total.toLocaleString()}`}.`); }
-  else D.push("The owner's own estimate of the market value: not entered.");
+  if (est > 0 && rar && me.total) { const fair = Math.round(est * rar / 100), lower = fair < me.total; D.push(`My own estimate of the market value, entered in LI Tax Lens: ${money(est)}. At the Town's ratio the assessed value would be ${fair.toLocaleString()}${lower ? `, not ${me.total.toLocaleString()}, and the tax about ${money((me.tax - refuseTax()) * (me.total - fair) / me.total)} lower a year` : `, which is not below today's ${me.total.toLocaleString()}`}.`); }
+  else D.push("My own estimate of the market value: not entered in LI Tax Lens.");
   if (rar && me.total && me.tax != null) D.push(`For calculations: the assessed value at a market value is that value times ${rar}%. At today's rates each point of assessed value is about ${money((me.tax - refuseTax()) / me.total, true)} of tax a year.`);
   const g = grievanceDates();
   D.push(`Grievance period, expected: ${g.isOpen ? `open until ${fmtDate(g.day)}` : `${fmtDate(g.opens)} to ${fmtDate(g.day)}`}. The home is valued as of ${fmtDate(g.valued)}.`);
@@ -1419,7 +1423,8 @@ const ask = [
   const make = kind === "plain"
     ? ["STEP 2. After my reply, answer these four questions in plain English, each in a short paragraph:"]
     : ["STEP 2. After my reply, make a one-page PDF in the style of an infographic that answers the four questions below.",
-       "- Give it a headline, four panels (one per question), one small chart of the tax by year, and the note at the bottom.",
+       "- One page only, US Letter, upright. Give it a headline, then four panels, one under the other and one per question, then one short strip with a small chart of the tax by year, then the note at the bottom.",
+       "- Keep each answer to about 50 words. If the page runs over, shorten the text and shrink the chart. Check that the file has exactly one page before you give it to me.",
        "- In each panel, put a short answer in plain English beside a visual: a chart, a bar or one large figure.",
        "- Mix text and visuals, and keep it easy to understand for someone who is not a tax expert.",
        "- Build the page from text and drawn charts, not with an AI image generator, so that every number and the note are exact.",
@@ -1436,6 +1441,8 @@ const ask = [
     "- Use only the figures under DATA and what I tell you in my reply. You may calculate differences, percentages and tax amounts from them. Do not bring in outside data, other sales or figures of your own.",
     "- Write in plain English, in short sentences. Where my reply changes the picture, say so.",
     "- The figures are a signal, not proof, and not an appraisal. They do not account for the size, age or condition of the house.",
+    "- My own estimate of the value counts as a weak signal unless an appraisal or a recent purchase price backs it.",
+    "- Count something as a signal only if the figures show it. The absence of a past reduction is not a signal either way.",
     "- Say \"assessment reduced\", not \"grievance won\". The data shows only that an assessed value went down between two rolls.",
     "- Do not promise savings and do not give tax or legal advice.",
     "- Say that only the Board of Assessment Review or a court can change an assessment.",
@@ -1783,7 +1790,7 @@ function renderSales() {
         : `<p class="verdict">${n ? `The median sale price of ${n.toLocaleString()} similar propert${n === 1 ? "y" : "ies"} is ${money(X.medPrice)}.` : "No reviewed sales of similar properties in this group."}</p><p class="muted" style="margin-top:6px">${!residential ? "The comparison with the Town's ratio is shown for residential properties only." : !rar ? "The Town's residential assessment ratio is not available, so the sales are not compared with it." : `Too few reviewed sales to compare with the Town's ratio (${n}). Widen the area, the lot size or the period.`}</p>`}</div>
       <div class="card no-sale-print"><h3>Sale price against assessed value</h3><p class="sub">Each dot is one sale of a similar home. A dot above the Town ratio line is assessed high for its price.</p>${saleScatter() || '<p class="muted">Too few sales for a chart.</p>'}</div>
     </div>
-    <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><div><h3>Comparable sales</h3><p class="sub" style="margin:0">${S.saleSort.key === "near" ? "Closest in assessed value first. " : ""}Share of price is the assessed value as a share of the sale price. Tick the sales to export or print${picked ? `: ${picked} ticked` : ""}.</p></div>
+    <div class="card"><div class="row cardhead"><div><h3>Comparable sales</h3><p class="sub" style="margin:0">${S.saleSort.key === "near" ? "Closest in assessed value first. " : ""}Share of price is the assessed value as a share of the sale price. Tick the sales to export or print${picked ? `: ${picked} ticked` : ""}.</p></div>
         <div class="row no-print">${HOSTED ? "" : '<button class="btn" id="btnSalePrint">Print the list</button>'}<button class="btn" id="btnSaleCsv">${HOSTED ? "Copy for Excel" : "Export to Excel (CSV)"}</button></div></div>
         ${rows.length ? `<div class="scroll"><table class="sales${picked ? " picking" : ""}"><thead><tr><th class="pick no-print"></th>${SALE_COLS.map(([k, l], i) => `<th class="sort ${i ? "num" : ""}${k === "total" || k === "tax" || k === "d" ? " hide-ph" : ""}" data-k="${k}" tabindex="0">${esc(NARROW.matches ? (k === "price" ? "Price" : l) : k === "tax" ? `Tax ${CUR}` : l)}${S.saleSort.key === k ? (S.saleSort.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>
           ${shown.map((s) => `<tr class="${S.salePick.has(s.key) ? "picked" : ""}"><td class="pick no-print"><input type="checkbox" data-key="${esc(s.key)}" aria-label="Use this sale" ${S.salePick.has(s.key) ? "checked" : ""}></td><td><button class="linkbtn" data-map="${esc(s.r.tax_map)}">${esc(s.r.addr || "(no address)")}</button> <span class="muted small hide-ph">${esc(s.r.hamlet)}</span>${s.reviewed ? "" : NOT_REVIEWED}<span class="ph-only small muted">Sold ${fmtDate(dateOf(s.d))}</span></td><td class="num nw hide-ph">${fmtDate(dateOf(s.d))}</td><td class="num"><b>${money(s.price)}</b></td><td class="num hide-ph">${s.r.total.toLocaleString()}</td><td class="num"><span class="${rar ? cls(s.ratio - rar) : ""}">${s.ratio.toFixed(2)}%</span></td><td class="num hide-ph">${money(s.r.tax[CUR])}</td></tr>`).join("")}
@@ -2028,7 +2035,7 @@ function renderCompare() {
       <div class="card"><h3>Verdict</h3><p class="sub">For tax year ${esc(CUR)}</p>${verdict()}${strips()}</div>
       <div class="card"><h3>Tax of similar properties</h3><p class="sub">Number of properties by ${esc(CUR)} tax; the blue bar holds this property</p>${histogram() || '<p class="muted">Too few properties for a chart.</p>'}</div>
     </div>
-    <div class="card" data-print="no"><div class="row" style="justify-content:space-between;margin-bottom:8px"><div><h3>Similar properties</h3><p class="sub" style="margin:0">${S.sort.key === "near" ? "Closest in assessed value first. " : ""}Select a column heading to sort, or a row to open that property.</p></div>
+    <div class="card" data-print="no"><div class="row cardhead"><div><h3>Similar properties</h3><p class="sub" style="margin:0">${S.sort.key === "near" ? "Closest in assessed value first. " : ""}Select a column heading to sort, or a row to open that property.</p></div>
       <button class="btn no-print" id="btnCsv">${HOSTED ? "Copy for Excel" : "Export to Excel (CSV)"}</button></div>
       <p class="fine listonly" style="margin-bottom:10px"><sup>1</sup> Assessment reduced: the latest drop in assessed value between two final rolls since ${rollOf(YEARS[0].tax_year)}, with the roll year. ${LARGE_NOTE} ${FINE_ROLLS}</p>
       <div class="scroll"><table class="peers"><thead><tr>${COLS.map(([k, l], i) => `<th class="sort ${i ? "num" : ""}${k === "acres" || k === "diff" || k === "cut" ? " hide-ph" : ""}" data-k="${k}" tabindex="0">${esc(NARROW.matches ? (k === "total" ? "Assessed" : l) : k === "tax" ? `Tax ${CUR}` : l)}${k === "cut" ? " <sup>1</sup>" : ""}${S.sort.key === k ? (S.sort.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead><tbody>
