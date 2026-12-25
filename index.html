@@ -320,7 +320,7 @@ body.home .topbar { background: transparent; border-bottom-color: transparent; }
 .center .lead { max-width: 560px; margin: 0 auto; }
 progress { width: min(340px, 80%); margin-top: 14px; }
 .about { padding-top: 0; } .about p { max-width: 620px; margin: 0 auto; text-align: center; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
-.about .linkbtn { display: block; margin: 20px auto 0; font-size: 15px; }
+.about .linkbtn { display: block; margin: 20px auto 0; font-size: 15px; } .about p.terms { margin-top: 10px; font-size: 13px; }
 .lockrule { display: flex; align-items: center; gap: 22px; max-width: 420px; margin: 40px auto 18px; color: var(--muted); } .lockrule::before, .lockrule::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .lockrule svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .about .linkbtn, .videolink { font-weight: 600; white-space: nowrap; } .about .linkbtn { color: var(--accent); font-size: inherit; }
@@ -334,7 +334,7 @@ progress { width: min(340px, 80%); margin-top: 14px; }
 .help { position: fixed; z-index: 61; top: 0; right: 0; bottom: 0; width: min(460px, 100%); background: var(--surface); box-shadow: -12px 0 40px rgba(0, 0, 0, .25); padding: 18px 22px 28px; overflow: auto; overscroll-behavior: contain; }
 .help header { display: flex; justify-content: space-between; align-items: center; position: sticky; top: -18px; margin: -18px -22px 0; padding: 14px 22px 10px; background: var(--surface); }
 .help h2 { font-size: 20px; letter-spacing: -0.01em; }
-.help h3 { font-size: 15px; font-weight: 700; margin: 18px 0 5px; }
+.help h3 { font-size: 15px; font-weight: 700; margin: 18px 0 5px; scroll-margin-top: 64px; }
 .help p { color: var(--muted); line-height: 1.5; margin: 0 0 4px; } .help p b { color: var(--ink); }
 body.helpopen { overflow: hidden; }
 /* The text for an AI assistant: the same kind of panel as Help. */
@@ -625,7 +625,9 @@ table.sales tr.picked td { background: var(--accent-soft); }
   </section>
   <section class="card about" id="about" hidden aria-label="About this tool">
     <div class="lockrule" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg></div>
-    <p><span id="aboutIndependent">LI Tax Lens is an independent tool, not a Town, County or State site.</span> Figures are calculated from public records and can differ from your bill. It holds no owner names, and what you type stays on your device. <button class="linkbtn" id="aboutHelp">Help and about →</button></p>
+    <p><span id="aboutIndependent">LI Tax Lens is an independent tool, not a Town, County or State site.</span> Figures are calculated from public records and can differ from your bill. It holds no owner names, and what you type stays on your device. </p>
+    <p class="terms" id="aboutTerms"></p>
+    <button class="linkbtn" id="aboutHelp">Help and about →</button>
   </section>
   <div class="stack" id="property" hidden></div>
   <footer id="footer"></footer>
@@ -649,7 +651,7 @@ table.sales tr.picked td { background: var(--accent-soft); }
   <p>On the Sales tab, tick comparable sales and export or print the list. Insights shows what a reduction would be worth at your own estimate of value, and when the next grievance period is expected. This is a signal, not proof, and not an appraisal.</p>
   <p>Confirm the dates, forms and rules with the Town: <a id="helpGrievance" target="_blank" rel="noopener">Town grievance information ↗</a>. Only the Board of Assessment Review or a court can change an assessment.</p>
   <h3>Explaining it with an AI assistant</h3>
-  <p>On Insights, “Explain this with an AI assistant” gives you a text with the figures for the property. Paste it into the AI tool you use to get a plain answer or a one-page picture. The tool itself sends nothing, and your address is left out unless you tick the box.</p>
+  <p>On Insights, “Explain this with an AI assistant” gives you a text with the figures for the property. Paste it into the AI tool you use. It asks you three questions about your home, then makes a one-page PDF or a plain answer. The tool itself sends nothing, and your address is left out unless you tick the box.</p>
   <h3>Where the data comes from</h3>
   <p id="helpSource">The Town of Huntington Final Assessment Roll and its published tax rates.</p>
   <p>Sales come from New York State sales data and, for the newest months, from Suffolk County deed records. Lot lines and street names on the maps are Suffolk County open data.</p>
@@ -659,13 +661,17 @@ table.sales tr.picked td { background: var(--accent-soft); }
   <p>The tool holds no owner, buyer or seller names. What you search or type stays on your device.</p>
   <h3>Not an official source</h3>
   <p id="helpIndependent"></p>
+  <h3 id="helpTerms">Terms of use</h3>
+  <p>LI Tax Lens is free for individuals who look up their own property or a property they are thinking of buying.</p>
+  <p>It may not be used for commercial purposes without written permission. This includes use by tax grievance companies, real estate brokers and agents, appraisers, law firms, lenders and data companies, for example to prepare grievance filings for clients, to find or contact property owners, or to collect data in bulk. Automated access and copying of the tool or its data are not permitted.</p>
+  <p>By using the tool you agree to these terms.</p>
   <p><a class="videolink" id="helpVideo" href="https://litaxlens.com/promo.mp4" target="_blank" rel="noopener" hidden><span class="play" aria-hidden="true"></span>Watch a short video tour ↗</a></p>
 </aside>
 <aside class="help ai no-print" id="ai" role="dialog" aria-modal="true" aria-labelledby="aiTitle" tabindex="-1" hidden>
   <header><h2 id="aiTitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/><path d="M19 15l.800 2.200L22 18l-2.200.800L19 21l-.800-2.200L16 18l2.200-.800z"/></svg>Explain with an AI assistant</h2><button class="btn helpbtn" id="btnAiClose" aria-label="Close">✕</button></header>
-  <p style="margin-top:6px">Copy the text below and paste it into the AI tool you use, such as Claude, ChatGPT or Gemini. It holds the figures for this property and asks for an answer in plain English.</p>
+  <p style="margin-top:6px">Copy the text below and paste it into the AI tool you use, such as Claude, ChatGPT or Gemini. It holds the figures for this property. The AI tool first asks you three questions about your home, then answers in plain English.</p>
   <h3>What do you want?</h3>
-  <div class="viewsw" role="group" aria-label="Kind of answer"><button data-ai="plain" aria-pressed="true">Plain-English summary</button><button data-ai="info" aria-pressed="false">One-page infographic</button></div>
+  <div class="viewsw" role="group" aria-label="Kind of answer"><button data-ai="pdf" aria-pressed="true">One-page PDF, with visuals</button><button data-ai="plain" aria-pressed="false">Plain-English summary</button></div>
   <label class="check"><input type="checkbox" id="aiAddr"> <span id="aiAddrLabel">Include my address</span></label>
   <h3><label for="aiText">The text</label></h3>
   <textarea id="aiText" readonly spellcheck="false"></textarea>
@@ -842,6 +848,7 @@ const GROUP_COLOR = { "School": "var(--g1)", "Library": "var(--g2)", "County": "
 const EXEMPTION = { "star": "Basic STAR", "star e": "Enhanced STAR", "veteran": "Veteran", "aged": "Senior", "vol": "Volunteer firefighter or ambulance", "clergy": "Clergy", "home": "Home improvement", "low": "Limited income", "busines": "Business", "rs8": "Wholly exempt", "other": "Other" };
 
 const TOWN_GRIEVANCE = "https://www.huntingtonny.gov/grievances";
+const TERMS = "Free for personal use. Commercial use, such as bulk lookups or analysis by grievance, real estate or other companies, is not permitted without written permission.";
 const INDEPENDENT = "LI Tax Lens is an independent tool. It is not affiliated with, endorsed by, or operated by the Town of Huntington, Suffolk County or New York State. For official information, contact the Town of Huntington Assessor's Office.";
 
 let db, YEARS = [], CUR, PREV, RATES = {}, CLASSES = {}, META = {}, ROLL = {}, GRV = null, SALES = null;
@@ -904,7 +911,10 @@ async function load() {
     <p><b>Earlier years</b> are calculated from the New York State assessment roll with the district codes of the ${esc(ROLL.rollYear)} Town roll, and are marked “calculated”. They can differ from the bill when exemptions, districts or the assessment changed.</p>
     <p>Not included: unpaid water or sewer charges added to a bill, and assessment corrections made after the final roll. Market value is assessed value ÷ the level of assessment (${esc(ROLL.levelOfAssessment)}%). Owner names are not stored.</p>
     ${SALES ? `<p><b>Sales</b> come from New York State sales data, to ${esc(fmtDate(dateOf(SALES.stateThrough)))}, and for the newest months from Suffolk County deed records, to ${esc(fmtDate(dateOf(SALES.countyThrough)))}. Buyer and seller names are not stored.</p>` : ""}
-    <p>${esc(INDEPENDENT)}</p>`;
+    <p>${esc(INDEPENDENT)}</p>
+    <p>${esc(TERMS)} <button class="linkbtn no-print" id="footTerms" style="color:var(--accent)">Terms of use →</button></p>`;
+  $("footTerms").addEventListener("click", () => { showHelp(true); $("helpTerms").scrollIntoView({ block: "start" }); });
+  $("aboutTerms").textContent = TERMS;
   $("helpIndependent").textContent = INDEPENDENT; $("helpGrievance").href = TOWN_GRIEVANCE;
   $("helpSource").textContent = `Tax year ${CUR} comes from the Town of Huntington Final Assessment Roll ${ROLL.rollYear} and the Town's published tax rates. Years before ${CUR} use the New York State assessment roll.`;
   $("helpCalc").textContent = `years before ${CUR} are worked out from the New York State assessment roll and can differ from the bill.`;
@@ -1367,26 +1377,39 @@ function aiText(kind, withAddr) {
   else D.push("The owner's own estimate of the market value: not entered.");
   const g = grievanceDates();
   D.push(`Grievance period, expected: ${g.isOpen ? `open until ${fmtDate(g.day)}` : `${fmtDate(g.opens)} to ${fmtDate(g.day)}`}. The home is valued as of ${fmtDate(g.valued)}.`);
-  const ask = [
+const ask = [
     "Do the figures suggest my home may be over-assessed? List the signals for and against, and say how strong each is.",
     "What do the figures say for and against filing a grievance? Say what a reduction would be worth, what evidence I would need, and when I can file. Do not tell me to file or not to file; the decision is mine.",
     "Did my tax go up, and why?",
     "Do I pay more than similar homes?"];
-  const open = kind === "info"
-    ? ["Make a one-page infographic for a homeowner in the Town of Huntington, New York, from the figures below: a headline, four panels (one per question), one small chart of the tax by year, and the note at the bottom. If you cannot draw, describe the layout and the text of each panel.", "Use only the figures below. Do not add or estimate any other number.", "Write in plain English, in short sentences, for someone who is not a tax expert.", "", "The four questions, one per panel:"]
-    : ["You are helping a homeowner in the Town of Huntington, New York understand their property tax.", "Use only the figures below. Do not add or estimate any other number.", "Write in plain English, in short sentences, for someone who is not a tax expert.", "", "Answer these four questions, each in a short paragraph:"];
-  return [...open, ...ask.map((q, i) => `${i + 1}. ${q}`), "",
-    "Before you answer, ask me up to three questions about my home that the figures cannot show, such as its condition, recent work, or a recent appraisal or purchase price. If I do not answer, go on with the figures.", "",
+  // Step 1 comes first and ends with a stop, because some AI tools otherwise skip the questions and answer at once.
+  const make = kind === "plain"
+    ? ["STEP 2. After my reply, answer these four questions in plain English, each in a short paragraph:"]
+    : ["STEP 2. After my reply, make a one-page PDF in the style of an infographic that answers the four questions below.",
+       "- Give it a headline, four panels (one per question), one small chart of the tax by year, and the note at the bottom.",
+       "- In each panel, put a short answer in plain English beside a visual: a chart, a bar or one large figure.",
+       "- Mix text and visuals, and keep it easy to understand for someone who is not a tax expert.",
+       "- If you cannot make a PDF, make the same page as a picture, or as a page I can print.",
+       "The four questions:"];
+  return ["You are helping a homeowner in the Town of Huntington, New York understand their property tax. Work in two steps.", "",
+    "STEP 1. Ask me the three questions below now, in one message, each with its example. Then stop and wait for my reply. Do not answer anything and do not make anything until I have replied.",
+    "a. What condition is the home in, and what work was done on it in recent years? Example: \"Kitchen from 1995, roof replaced in 2019, unfinished basement.\"",
+    "b. Do you have a recent appraisal or purchase price? Example: \"Bought in 2021 for $640,000\", or \"No\".",
+    "c. What do you think the home would sell for today, and why? Example: \"About $700,000; a similar house on my street sold for that in the spring\", or \"Not sure\".",
+    "Tell me that I can reply \"skip\" to go on with the figures alone.", "",
+    ...make, ...ask.map((q, i) => `${i + 1}. ${q}`), "",
     "Rules:",
+    "- Use only the figures under DATA and what I tell you in my reply. Do not add or estimate any other number.",
+    "- Write in plain English, in short sentences. Where my reply changes the picture, say so.",
     "- The figures are a signal, not proof, and not an appraisal. They do not account for the size, age or condition of the house.",
     "- Say \"assessment reduced\", not \"grievance won\". The data shows only that an assessed value went down between two rolls.",
     "- Do not promise savings and do not give tax or legal advice.",
     "- Say that only the Board of Assessment Review or a court can change an assessment.",
     "- Tell me to confirm grievance dates, forms and rules with the Town of Huntington Assessor's Office.",
-    "- End with: \"Figures from LI Tax Lens, an independent tool, not a Town site. They are calculated from public records and can differ from your bill.\"", "",
+    `- End with this note: "Figures from LI Tax Lens (LITaxLens.com), an independent tool, not a Town site. They are calculated from public records and can differ from your bill. ${TERMS}"`, "",
     "DATA", ...D].join("\n");
 }
-const AI = { kind: "plain", addr: false };
+const AI = { kind: "pdf", addr: false };
 let aiFrom = null;
 function fillAi() {
   $("ai").querySelectorAll("[data-ai]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ai === AI.kind));
